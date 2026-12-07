@@ -1,9 +1,14 @@
 import type { ReactNode } from "react"
+import { Vazirmatn } from "next/font/google";
+
 import "./globals.css"
 
+const vazirmatn = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-vazirmatn", display: "swap" });
+
 export default function RootLayout({ children }: { children: ReactNode }) {
+  
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl" className={vazirmatn.variable}>
       <body>{children}</body>
     </html>
   )
