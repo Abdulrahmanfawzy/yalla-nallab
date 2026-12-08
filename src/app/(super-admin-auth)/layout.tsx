@@ -7,7 +7,7 @@ export default function SuperAdminAuthLayout({
   children: ReactNode
 }) {
   return (
-    <main className="min-h-screen bg-background p-3">
+    <main className="min-h-screen bg-background">
       <div className="relative min-h-[calc(100vh-24px)] overflow-hidden">
         <SuperAdminBackground />
 
