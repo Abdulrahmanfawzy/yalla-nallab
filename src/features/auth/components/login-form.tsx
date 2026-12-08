@@ -6,6 +6,8 @@ import Link from "next/link";
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { loginSchema } from "../schemas/login-schema";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 type LoginFormValues = {
   email: string;
@@ -16,15 +18,19 @@ export default function LoginForm() {
   const {
     handleSubmit,
     register,
-    formState: { errors },
-  } = useForm<LoginFormValues>();
+    formState: { errors, isValid},
+  } = useForm<LoginFormValues>({mode: "onChange",
+    resolver: zodResolver(loginSchema),
+  });
 
   function onSubmit(data: LoginFormValues) {
     console.log(data);
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-5">
+    <form
+     className="w-full space-y-5 text-right"
+    dir="rtl" onSubmit={handleSubmit(onSubmit)}>
       <div className="space-y-2">
         <Label htmlFor="email">
           البريد الإلكتروني أو رقم الهاتف
@@ -35,6 +41,7 @@ export default function LoginForm() {
           type="text"
           placeholder="اكتب البريد الإلكتروني أو رقم الهاتف"
           className="w-full"
+          required
           {...register("email")}
         />
 
@@ -73,6 +80,7 @@ export default function LoginForm() {
       </div>
 
       <button
+       disabled={!isValid}
         type="submit"
         className="w-full rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
       >

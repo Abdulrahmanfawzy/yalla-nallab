@@ -8,12 +8,7 @@ export default function RegisterPage() {
  
 
   return (
-    <main
-      dir="rtl"
-      className="relative flex min-h-screen items-center justify-center overflow-y-auto bg-background px-4 py-8"
-    >
-      <AuthBackground />
-
+   
       <div className="relative z-10 mx-auto flex w-full max-w-md flex-col items-center space-y-6 rounded-lg bg-surface-1 p-8 shadow-lg">
         <Image src={logo} alt="شعار يلا نلعب" width={100} height={100} />
 
@@ -37,6 +32,6 @@ export default function RegisterPage() {
           </Link>
         </p>
       </div>
-    </main>
+
   );
 }
