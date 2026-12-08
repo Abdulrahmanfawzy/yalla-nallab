@@ -5,3 +5,5 @@
 /next-env.d.ts
 !.env.example
 config.bat
+.next/
+.turbo/
