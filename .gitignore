@@ -1,41 +1,18 @@
 
-
-
+# Dependencies
 /node_modules/
+
+# Next.js
 /.next/
 /out/
+/.turbo/
 
-node_modules/
-.next/
-.turbo/
-out/
-
-*.tsbuildinfo
-next-env.d.ts
-config.bat
-
-=======
-node_modules/
-.next/
-.turbo/
-out/
-*.tsbuildinfo
-next-env.d.ts
-config.bat
-
-.env*
-!.env.example
-
-
-
-!.env.example
-
-
-/node_modules/
-/.next/
-/out/
+# Build files
 *.tsbuildinfo
 /next-env.d.ts
-!.env.example
-config.bat
 
+# Environment variables
+!.env.example
+
+# Local configuration
+config.bat
