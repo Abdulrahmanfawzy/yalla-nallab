@@ -1,11 +1,18 @@
 
+
 /node_modules/
 /.next/
 /out/
+
+node_modules/
+.next/
+.turbo/
+out/
+
 *.tsbuildinfo
-/next-env.d.ts
-!.env.example
+next-env.d.ts
 config.bat
+
 =======
 node_modules/
 .next/
@@ -16,5 +23,9 @@ next-env.d.ts
 config.bat
 
 .env*
+!.env.example
+
+
+
 !.env.example
 
