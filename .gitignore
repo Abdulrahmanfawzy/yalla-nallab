@@ -6,8 +6,5 @@ out/
 next-env.d.ts
 config.bat
 
-<<<<<<< HEAD
 .env*
-=======
->>>>>>> 68fa3367c1c08f132116554faec911ee8a1a5892
 !.env.example
