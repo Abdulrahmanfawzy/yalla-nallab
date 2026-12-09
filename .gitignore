@@ -1,5 +1,6 @@
 
 
+
 /node_modules/
 /.next/
 /out/
@@ -28,4 +29,13 @@ config.bat
 
 
 !.env.example
+
+
+/node_modules/
+/.next/
+/out/
+*.tsbuildinfo
+/next-env.d.ts
+!.env.example
+config.bat
 
