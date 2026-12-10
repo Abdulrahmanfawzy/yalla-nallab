@@ -13,6 +13,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
+  --color-danger-deep: var(--danger-deep);
+  --color-filter: var(--filter);
+
   /* Shadcn semantic colors */
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -31,6 +34,8 @@
 
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+
+  --color-danger-deep: var(--danger-deep);
 
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -270,6 +275,8 @@
   --page: #121b19; /* app / page background */
   --field: #12231f; /* input, textarea, select fill */
 
+  --filter: #7c908d; /* dropdown الفلتر الرمادي (اليوم / أسبوع / شهر) */
+
   /* ---------- Fonts ---------- */
   --font-arabic: var(--font-vazirmatn, "Vazirmatn"), "Cairo", system-ui,
     -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif;
@@ -339,8 +346,6 @@
   --red-700: #7b2624; /* danger-deep */
   --red-800: #4a1716;
 
-  /* ---------- Amber scale (PROPOSED, from the warning suggestion) ---------- */
-  --amber-50: #fef4e4;
   --amber-100: #fce3bc;
   --amber-200: #f9ce86;
   --amber-300: #f7bc5a;
@@ -350,7 +355,6 @@
   --amber-700: #70490a;
   --amber-800: #3f2905;
 
-  /* ---------- Orange scale (PROPOSED - no orange in the design) ---------- */
   --orange-50: #fff1e8;
   --orange-100: #ffdcc7;
   --orange-200: #ffb894;
@@ -368,25 +372,25 @@
      Hover
   ========================================= */
 
-  --button-primary: var(--brand); /* sampled */
-  --button-primary-hover: var(--brand-hover); /* PROPOSED */
+  --button-primary: var(--brand); 
+  --button-primary-hover: var(--brand-hover); 
   --button-primary-foreground: var(--ink-strong);
 
-  --button-secondary: var(--surface-3); /* sampled */
-  --button-secondary-hover: var(--surface-4); /* PROPOSED */
+  --button-secondary: var(--surface-3); 
+  --button-secondary-hover: var(--surface-4); 
   --button-secondary-foreground: var(--ink);
 
-  --button-tertiary: var(--brand-bright); /* PROPOSED */
-  --button-tertiary-hover: var(--lime); /* PROPOSED */
+  --button-tertiary: var(--brand-bright); 
+  --button-tertiary-hover: var(--lime); 
 
-  --button-disabled: var(--surface-3); /* PROPOSED */
-  --button-disabled-foreground: var(--ink-faint); /* PROPOSED */
+  --button-disabled: var(--surface-3); 
+  --button-disabled-foreground: var(--ink-faint); 
 
-  --button-primary-soft: var(--brand-subtle); /* PROPOSED */
-  --button-primary-soft-foreground: var(--brand-bright); /* PROPOSED */
+  --button-primary-soft: var(--brand-subtle); 
+  --button-primary-soft-foreground: var(--brand-bright); 
 
-  --button-secondary-soft: var(--surface-3); /* PROPOSED */
-  --button-secondary-soft-foreground: var(--ink-soft); /* PROPOSED */
+  --button-secondary-soft: var(--surface-3); 
+  --button-secondary-soft-foreground: var(--ink-soft); 
 
   /* =========================================
      4. SHADCN THEME
