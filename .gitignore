@@ -1,4 +1,5 @@
 
+
 # Dependencies
 /node_modules/
 
@@ -19,3 +20,13 @@
 
 # Local configuration
 config.bat
+
+node_modules/
+.next
+.turbo
+out
+*.tsbuildinfo
+next-env.d.ts
+config.bat
+
+!.env.example
