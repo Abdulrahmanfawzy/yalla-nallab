@@ -3,7 +3,7 @@ import { CircleCheck, CircleX, Trophy, UserRoundCheck } from "lucide-react"
 import type { JoinRequest, Match, MatchDetails, MatchPlayer, Team } from "./types"
 import type { MatchesSearch } from "./schemas/matches-search-schema"
 
-// داتا static لحد ما الباك إند يجهز
+//  static data
 export const MATCHES: Match[] = [
   { id: "BK-4821", teamOrMatch: "فريق الصقور", venue: "بادل بوينت", date: "20 مايو , 8:00 مساء", city: "المنصورة", district: "حي الجامعة", level: "beginner", sport: "بادل" },
   { id: "BK-4822", teamOrMatch: "فريق النخبة", venue: "ملاعب جول القاهرة", date: "5 مايو , 4:00 مساء", city: "طنطا", district: "منطقة الاستاد", level: "intermediate", sport: "كرة قدم" },
