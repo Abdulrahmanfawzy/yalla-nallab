@@ -13,6 +13,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
+  --color-danger-deep: var(--danger-deep);
+  --color-filter: var(--filter);
+
   /* Shadcn semantic colors */
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -271,6 +274,8 @@
   /* ---------- Page + field ---------- */
   --page: #121b19; /* app / page background */
   --field: #12231f; /* input, textarea, select fill */
+
+  --filter: #7c908d; /* dropdown الفلتر الرمادي (اليوم / أسبوع / شهر) */
 
   /* ---------- Fonts ---------- */
   --font-arabic: var(--font-vazirmatn, "Vazirmatn"), "Cairo", system-ui,
