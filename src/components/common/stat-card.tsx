@@ -8,11 +8,35 @@ type StatCardProps = {
   hint: string
   icon: LucideIcon
   tone?: "brand" | "danger"
+  decorated?: boolean // الدايرة الخضرا الديكور (كارد إجمالي المدفوعات)
+  className?: string
+  hintClassName?: string
 }
 
-export function StatCard({ title, value, hint, icon: Icon, tone = "brand" }: StatCardProps) {
+export function StatCard({
+  title,
+  value,
+  hint,
+  icon: Icon,
+  tone = "brand",
+  decorated = false,
+  className,
+  hintClassName,
+}: StatCardProps) {
   return (
-    <div className="flex h-[134px] w-full max-w-[264px] flex-col justify-between rounded-2xl border border-line bg-surface-2 p-4">
+    <div
+      className={cn(
+        "relative isolate flex h-[134px] w-full max-w-[264px] flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface-2 p-4",
+        className
+      )}
+    >
+      {decorated && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -bottom-10 -end-10 -z-10 size-28 rounded-full bg-brand-deep/70"
+        />
+      )}
+
       <div className="flex items-start justify-between">
         <div className="space-y-1">
           <p className="text-sm text-ink-soft">{title}</p>
@@ -27,7 +51,7 @@ export function StatCard({ title, value, hint, icon: Icon, tone = "brand" }: Sta
           <Icon className="size-5" />
         </span>
       </div>
-      <p className="text-label-sm text-ink-soft">{hint}</p>
+      <p className={cn("text-label-sm text-ink-soft", hintClassName)}>{hint}</p>
     </div>
   )
 }
