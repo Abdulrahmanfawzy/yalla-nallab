@@ -6,14 +6,15 @@ import { Input } from "@/components/ui/input"
 type HeaderProps = {
   title: string
   breadcrumb: string
+  parent?: string   // ← ضيفي السطر ده
 }
 
-export function Header({ title, breadcrumb }: HeaderProps) {
+export function Header({ title, breadcrumb, parent = "الرئيسية" }: HeaderProps) {   // ← وضيفي parent هنا
   return (
     <header className="flex h-[104px] w-full items-center justify-between gap-4 border-b border-line bg-surface-2 ps-8 pe-8">
       <div className="space-y-1">
         <nav aria-label="breadcrumb" className="flex items-center gap-2 text-sm text-ink-soft">
-          <Link href="/" className="text-lime hover:underline">الرئيسية</Link>
+        <Link href="/" className="text-lime hover:underline">{parent}</Link>
           <ChevronLeft className="size-4" />
           <span>{breadcrumb}</span>
         </nav>

@@ -34,7 +34,7 @@ import {
     {
       label: "الإدارة المالية",
       items: [
-        { label: "المدفوعات و المعاملات", href: "#", icon: Wallet },
+        { label: "المدفوعات و المعاملات", href: "/dashboard/payments-transactions", icon: Wallet },
         { label: "طلبات الاسترداد و التأمين", href: "#", icon: ShieldCheck },
       ],
     },
