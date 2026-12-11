@@ -14,7 +14,6 @@
 
 # Environment variables
 
-.env*
 
 !.env.example
 
@@ -29,5 +28,4 @@ out
 next-env.d.ts
 config.bat
 
-.env*
 !.env.example
