@@ -1,11 +1,26 @@
+"use client"
+
+import { usePathname } from "next/navigation"
 import { Bell, Search, ChevronDown } from "lucide-react"
 
+const pages: Record<string, { section: string; title: string }> = {
+  "/ratings": { section: "إدارة المحتوى و التفاعل", title: "التقييمات و البلاغات" },
+  "/offers": { section: "إدارة المحتوى و التفاعل", title: "العروض و الخصومات" },
+}
+
 export function Topbar() {
+  const pathname = usePathname()
+  const page = pages[pathname] ?? { section: "", title: "" }
+
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-surface-2/60 px-6 py-4">
       <div>
-        <p className="text-xs text-ink-soft">إدارة المحتوى و التفاعل / التقييمات و البلاغات</p>
-        <h1 className="mt-1 text-base font-bold">التقييمات و البلاغات</h1>
+        {page.section && (
+          <p className="text-xs text-ink-soft">
+            {page.section} / {page.title}
+          </p>
+        )}
+        <h1 className="mt-1 text-base font-bold">{page.title}</h1>
       </div>
 
       <div className="flex items-center gap-3">
