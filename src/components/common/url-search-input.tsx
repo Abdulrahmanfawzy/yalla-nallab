@@ -26,12 +26,12 @@ export function UrlSearchInput({ placeholder, paramKey = "q" }: Props) {
 
   return (
     <div className="relative h-14 flex-1">
-      <Search className="pointer-events-none absolute inset-y-0 end-4 my-auto size-5 text-ink-soft" />
+      <Search className="pointer-events-none absolute inset-y-0 start-4 my-auto size-5 text-ink-soft" />
       <Input
         value={value}
         onChange={handleChange}
         placeholder={placeholder}
-        className="h-full rounded-xl border-line bg-surface-2 ps-4 pe-12 text-sm"
+        className="h-full rounded-xl border-line bg-[#1A2723] ps-12 pe-4 text-sm"
       />
     </div>
   )
