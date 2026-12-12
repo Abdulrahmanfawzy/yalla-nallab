@@ -4,7 +4,6 @@ export default function SuperAdminLoginPage() {
   return (
     <section className="flex min-h-[calc(100vh-24px)] items-center justify-center px-6 py-12 md:justify-end md:px-[9%]">
       <div className="w-full max-w-95">
-        {/* Admin Icon */}
         <div className="mb-7 flex justify-center">
           <svg
             width="64"
