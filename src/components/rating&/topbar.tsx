@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 "use client"
 
 import { usePathname } from "next/navigation"
@@ -21,6 +22,16 @@ export function Topbar() {
           </p>
         )}
         <h1 className="mt-1 text-base font-bold">{page.title}</h1>
+=======
+import { Bell, Search, ChevronDown } from "lucide-react"
+
+export function Topbar() {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-surface-2/60 px-6 py-4">
+      <div>
+        <p className="text-xs text-ink-soft">إدارة المحتوى و التفاعل / التقييمات و البلاغات</p>
+        <h1 className="mt-1 text-base font-bold">التقييمات و البلاغات</h1>
+>>>>>>> b40a752f314c671bd7250d2b2db6d457c3dba0b7
       </div>
 
       <div className="flex items-center gap-3">

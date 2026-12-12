@@ -1,7 +1,11 @@
+<<<<<<< HEAD
 "use client"
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+=======
+import Link from "next/link"
+>>>>>>> b40a752f314c671bd7250d2b2db6d457c3dba0b7
 import {
   LayoutGrid, Users, MapPin, CalendarCheck, Trophy, Swords,
   Wallet, ShieldCheck, MessageSquareHeart, Tag,
@@ -30,7 +34,11 @@ const groups = [
   {
     title: "إدارة المحتوى و التفاعل",
     items: [
+<<<<<<< HEAD
       { label: "التقييمات و البلاغات", href: "/ratings", icon: MessageSquareHeart },
+=======
+      { label: "التقييمات و البلاغات", href: "/ratings", icon: MessageSquareHeart, active: true },
+>>>>>>> b40a752f314c671bd7250d2b2db6d457c3dba0b7
       { label: "العروض و الخصومات", href: "/offers", icon: Tag },
     ],
   },
@@ -45,8 +53,11 @@ const groups = [
 ]
 
 export function Sidebar() {
+<<<<<<< HEAD
   const pathname = usePathname()
 
+=======
+>>>>>>> b40a752f314c671bd7250d2b2db6d457c3dba0b7
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-s border-line bg-surface-2 p-4 lg:flex">
       <div className="mb-6 flex justify-center py-2 text-2xl font-bold text-brand-bright">
@@ -58,9 +69,14 @@ export function Sidebar() {
           <div key={g.title} className="border-t border-line pt-4 first:border-0 first:pt-0">
             <p className="mb-2 px-2 text-xs text-ink-soft">{g.title}</p>
             <ul className="flex flex-col gap-1">
+<<<<<<< HEAD
               {g.items.map(({ label, href, icon: Icon }) => {
                 // "/" must match exactly, otherwise it would match every route
                 const active = href === "/" ? pathname === "/" : pathname.startsWith(href)
+=======
+              {g.items.map(({ label, href, icon: Icon, ...rest }) => {
+                const active = "active" in rest && rest.active
+>>>>>>> b40a752f314c671bd7250d2b2db6d457c3dba0b7
                 return (
                   <li key={href}>
                     <Link
