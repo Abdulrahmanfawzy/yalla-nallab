@@ -10,7 +10,7 @@ export default function VenueLayout({
     <div className="flex min-h-screen">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
-        <Header title="إدارة الملاعب" />
+        <Header title="إدارة الحجوزات" />
         <main className="flex-1 p-6">{children}</main>
       </div>
     </div>

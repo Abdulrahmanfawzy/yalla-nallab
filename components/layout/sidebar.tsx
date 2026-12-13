@@ -65,7 +65,7 @@ export function Sidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="sticky top-0 flex h-screen w-[247px] shrink-0 flex-col gap-10 overflow-y-auto border-e border-line-strong bg-surface-3 px-5 py-6">
+    <aside className="sticky border-y border-e flex h-screen w-[247px] shrink-0 flex-col gap-10 overflow-y-auto border-e border-line-strong bg-surface-3 px-8 py-6">
       <div className="flex justify-center px-2 py-2">
         <Image
           src="/logo.png"
