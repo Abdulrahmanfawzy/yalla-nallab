@@ -42,7 +42,7 @@ import {
       label: "إدارة المحتوى و التفاعل",
       items: [
      { label: "التقييمات و البلاغات", href: "/dashboard/ratings", icon: Star },
-        { label: "العروض و الخصومات", href: "#", icon: BadgePercent },
+        { label: "العروض و الخصومات", href: "/dashboard/offers", icon: BadgePercent },
       ],
     },
     {
