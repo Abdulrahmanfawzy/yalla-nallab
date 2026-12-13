@@ -1,52 +1,52 @@
-import type { Metadata } from "next"
-import { Plus, SlidersHorizontal, Upload } from "lucide-react"
+import type { Metadata } from "next";
+import { Plus, SlidersHorizontal, Upload } from "lucide-react";
 
-import { Header } from "@/components/layout/header"
-import { StatCard } from "@/components/common/stat-card"
-import { TablePagination } from "@/components/common/table-pagination"
-import { UrlSearchInput } from "@/components/common/url-search-input"
-import { Button } from "@/components/ui/button"
+import { Header } from "@/components/layout/header";
+import { StatCard } from "@/components/common/stat-card";
+import { TablePagination } from "@/components/common/table-pagination";
+import { UrlSearchInput } from "@/components/common/url-search-input";
+import { Button } from "@/components/ui/button";
 import {
   PAYMENT_METHODS,
   PAYMENTS_STATS,
   PAYMENTS_TOTAL,
   SPORTS_EARNINGS,
   getTransactions,
-} from "@/features/payments/data"
-import { paymentsSearchSchema } from "@/features/payments/schemas/payments-search-schema"
-import { PaymentMethodsChart } from "@/features/payments/components/payment-methods-chart"
-import { PeriodFilter } from "@/features/payments/components/period-filter"
-import { SportsEarningsCard } from "@/features/payments/components/sports-earnings-card"
-import { TransactionsTable } from "@/features/payments/components/transactions-table"
+} from "@/features/payments/data";
+import { paymentsSearchSchema } from "@/features/payments/schemas/payments-search-schema";
+import { PaymentMethodsChart } from "@/features/payments/components/payment-methods-chart";
+import { PeriodFilter } from "@/features/payments/components/period-filter";
+import { SportsEarningsCard } from "@/features/payments/components/sports-earnings-card";
+import { TransactionsTable } from "@/features/payments/components/transactions-table";
 
-export const metadata: Metadata = { title: "المدفوعات و المعاملات | يلا نلعب" }
+export const metadata: Metadata = { title: "المدفوعات و المعاملات | يلا نلعب" };
 
-// الصفحة بتقرأ searchParams مباشرة، فبنوقف التحقق من التنقل الفوري
-export const instant = false
+export const instant = false;
 
 type PageProps = {
-  // في Next 16 الـ searchParams بقت Promise لازم نعمل لها await
-  searchParams: Promise<Record<string, string | string[] | undefined>>
-}
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
-export default async function PaymentsTransactionsPage({ searchParams }: PageProps) {
-  const { q, page, pageSize, period } = paymentsSearchSchema.parse(await searchParams)
-  const { rows, total } = getTransactions({ q, page, pageSize })
+export default async function PaymentsTransactionsPage({
+  searchParams,
+}: PageProps) {
+  const { q, page, pageSize, period } = paymentsSearchSchema.parse(
+    await searchParams,
+  );
+  const { rows, total } = getTransactions({ q, page, pageSize });
 
   return (
     <>
-      <Header
-        title="المدفوعات و المعاملات"
-        parent="الإدارة المالية"
-        breadcrumb="المدفوعات و المعاملات"
-      />
-
       <main className="mx-auto w-full max-w-[1193px] space-y-6 ps-8 pe-8 pt-8 pb-8">
         {/* العنوان + الأزرار */}
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2">
-            <h2 className="text-heading-5 text-ink-strong">مرحبا بك في يلا نلعب</h2>
-            <p className="text-sm text-ink-soft">المدفوعات و المعاملات المالية</p>
+            <h2 className="text-heading-5 text-ink-strong">
+              مرحبا بك في يلا نلعب
+            </h2>
+            <p className="text-sm text-ink-soft">
+              المدفوعات و المعاملات المالية
+            </p>
           </div>
 
           {/* ترتيب الـ DOM في RTL: أول عنصر = أقصى اليمين */}
@@ -69,7 +69,12 @@ export default async function PaymentsTransactionsPage({ searchParams }: PagePro
         {/* الكاردز الأربعة (264×140) */}
         <section className="grid grid-cols-4 gap-6">
           {PAYMENTS_STATS.map((s) => (
-            <StatCard key={s.title} {...s} className="h-[140px]" hintClassName="text-lime" />
+            <StatCard
+              key={s.title}
+              {...s}
+              className="h-[140px]"
+              hintClassName="text-lime"
+            />
           ))}
         </section>
 
@@ -100,5 +105,5 @@ export default async function PaymentsTransactionsPage({ searchParams }: PagePro
         <TablePagination total={total} page={page} pageSize={pageSize} />
       </main>
     </>
-  )
+  );
 }
