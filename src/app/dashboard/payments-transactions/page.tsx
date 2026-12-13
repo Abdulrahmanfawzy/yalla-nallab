@@ -21,6 +21,9 @@ import { TransactionsTable } from "@/features/payments/components/transactions-t
 
 export const metadata: Metadata = { title: "المدفوعات و المعاملات | يلا نلعب" }
 
+// الصفحة بتقرأ searchParams مباشرة، فبنوقف التحقق من التنقل الفوري
+export const instant = false
+
 type PageProps = {
   // في Next 16 الـ searchParams بقت Promise لازم نعمل لها await
   searchParams: Promise<Record<string, string | string[] | undefined>>

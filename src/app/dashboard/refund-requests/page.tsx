@@ -14,6 +14,9 @@ import { RefundDistributionCard } from "@/features/refunds/components/refund-dis
 
 export const metadata: Metadata = { title: "طلبات الاسترداد | يلا نلعب" }
 
+// الصفحة بتقرأ searchParams مباشرة، فبنوقف التحقق من التنقل الفوري
+export const instant = false
+
 type PageProps = {
 
   searchParams: Promise<Record<string, string | string[] | undefined>>

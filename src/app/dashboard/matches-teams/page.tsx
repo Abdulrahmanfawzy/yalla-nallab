@@ -15,6 +15,9 @@ import { TeamsGrid } from "@/features/matches/components/teams-grid"
 
 export const metadata: Metadata = { title: "إدارة المباريات و الفرق | يلا نلعب" }
 
+// الصفحة بتقرأ searchParams مباشرة، فبنوقف التحقق من التنقل الفوري
+export const instant = false
+
 type PageProps = {
   // في Next 16 الـ searchParams بقت Promise لازم نعمل لها await
   searchParams: Promise<Record<string, string | string[] | undefined>>
