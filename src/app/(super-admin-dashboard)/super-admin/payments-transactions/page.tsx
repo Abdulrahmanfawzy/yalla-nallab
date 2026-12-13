@@ -21,8 +21,6 @@ import { TransactionsTable } from "@/features/payments/components/transactions-t
 
 export const metadata: Metadata = { title: "المدفوعات و المعاملات | يلا نلعب" };
 
-export const instant = false;
-
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
