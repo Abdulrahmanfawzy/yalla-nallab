@@ -48,7 +48,7 @@ import {
     {
       label: "التقارير و النظام",
       items: [
-        { label: "التقارير و الإحصائيات", href: "#", icon: ChartLine },
+        { label: "التقارير و الإحصائيات", href: "/super-admin/statistics", icon: ChartLine },
         { label: "الدعم و الشكاوي", href: "#", icon: Headset },
         { label: "الإعدادات", href: "#", icon: Settings },
       ],
