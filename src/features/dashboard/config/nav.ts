@@ -26,23 +26,23 @@ export const superAdminNav: NavGroup[] = [
     items: [
       { label: "لوحة التحكم", href: `${admin}/dashboard`, icon: LayoutGrid },
       { label: "إدارة المستخدمين", href: `${admin}/users`, icon: UserCheck },
-      { label: "إدارة الملاعب", href: `${admin}/pitches`, icon: Goal },
-      { label: "إدارة الحجوزات", href: `${admin}/bookings`, icon: CalendarCheck },
+      { label: "إدارة الملاعب", href: `${admin}/venue`, icon: Goal },
+      { label: "إدارة الحجوزات", href: `${admin}/booking`, icon: CalendarCheck },
       { label: "إدارة الرياضات", href: `${admin}/sports`, icon: Volleyball },
-      { label: "إدارة المبارات و الفرق", href: `${admin}/matches`, icon: Trophy },
+      { label: "إدارة المبارات و الفرق", href: `${admin}/matches-teams`, icon: Trophy },
     ],
   },
   {
     title: "الإدارة المالية",
     items: [
-      { label: "المدفوعات و المعاملات", href: `${admin}/payments`, icon: Wallet },
-      { label: "طلبات الاسترداد و التأمين", href: `${admin}/refunds`, icon: ShieldCheck },
+      { label: "المدفوعات و المعاملات", href: `${admin}/payments-transactions`, icon: Wallet },
+      { label: "طلبات الاسترداد و التأمين", href: `${admin}/refund-requests`, icon: ShieldCheck },
     ],
   },
   {
     title: "إدارة المحتوي و التفاعل",
     items: [
-      { label: "التقييمات و البلاغات", href: `${admin}/reviews`, icon: MessageSquareWarning },
+      { label: "التقييمات و البلاغات", href: `${admin}/ratings`, icon: MessageSquareWarning },
       { label: "العروض و الخصومات", href: `${admin}/offers`, icon: BadgePercent },
     ],
   },
@@ -51,7 +51,6 @@ export const superAdminNav: NavGroup[] = [
     items: [
       { label: "التقارير و الإحصائيات", href: `${admin}/reports`, icon: ChartLine },
       { label: "الدعم و الشكاوي", href: `${admin}/support`, icon: Headset },
-      { label: "الإعدادات", href: `${admin}/settings`, icon: Settings },
     ],
   },
 ]
