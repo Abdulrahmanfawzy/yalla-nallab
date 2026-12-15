@@ -79,5 +79,4 @@ export const bookingsBySport: BreakdownItem[] = [
   { id: "other", label: "أخري", value: 5, color: "var(--amber-500)" },
 ]
 
-/** Slice order in the Figma donut (differs from the legend order). */
 export const bookingsBySportChartOrder = ["football", "basketball", "padel", "tennis", "other"]
