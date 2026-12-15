@@ -23,10 +23,10 @@ import {
     {
       label: "القائمة الرئيسية",
       items: [
-        { label: "لوحة التحكم", href: "#", icon: LayoutGrid },
-        { label: "إدارة المستخدمين", href: "#", icon: UserCog },
-        { label: "إدارة الملاعب", href: "#", icon: LandPlot },
-        { label: "إدارة الحجوزات", href: "#", icon: CalendarCheck },
+        { label: "لوحة التحكم", href: "/super-admin/dashboard", icon: LayoutGrid },
+        { label: "إدارة المستخدمين", href: "/super-admin/users", icon: UserCog },
+        { label: "إدارة الملاعب", href: "/super-admin/venue", icon: LandPlot },
+        { label: "إدارة الحجوزات", href: "/super-admin/booking", icon: CalendarCheck },
         { label: "إدارة الرياضات", href: "#", icon: Volleyball },
         { label: "إدارة المباريات و الفرق", href: "/dashboard/matches-teams", icon: Trophy },
       ],
