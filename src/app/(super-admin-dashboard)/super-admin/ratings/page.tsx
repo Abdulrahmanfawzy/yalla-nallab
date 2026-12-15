@@ -1,41 +1,37 @@
-import type { Metadata } from "next";
-import { Plus, FolderOutput } from "lucide-react";
-import { Sidebar } from "@/components/rating&/sidebar";
-import { Topbar } from "@/components/rating&/topbar";
-import { StatCards } from "@/components/rating&/stat-cards";
-import { RatingsTable } from "@/components/rating&/rating-table";
+import { TablePagination } from "@/components/common/table-pagination"
+import { PageHeader } from "@/components/rating/page-header"
+import { RatingsStats } from "@/components/rating/ratings-stats"
+import { ROWS } from "@/components/rating/rating"
+import { RatingsTable } from "@/components/rating/rating-table"
+import { TableToolbar } from "@/components/rating/table-toolbar"
 
-export const metadata: Metadata = {
-  title: "التقييمات و البلاغات | يلا نلعب",
-};
+type Props = {
+  searchParams: Promise<{ q?: string; page?: string; pageSize?: string }>
+}
 
-export default function RatingsPage() {
+export default async function RatingsPage({ searchParams }: Props) {
+  const sp = await searchParams
+  const q = (sp.q ?? "").trim()
+  const pageSize = Number(sp.pageSize) || 5
+  const page = Math.max(1, Number(sp.page) || 1)
+
+  const filtered = q
+    ? ROWS.filter((r) => r.user.includes(q) || r.court.includes(q))
+    : ROWS
+  const rows = filtered.slice((page - 1) * pageSize, page * pageSize)
+
   return (
-    <div className="text-ink">
-      <div className="flex min-w-0 flex-1 flex-col">
-        <main className="flex flex-col gap-6 p-6">
-          <header className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2 className="text-xl font-bold">مرحبا بك في يلا نلعب</h2>
-              <p className="mt-1 text-sm text-ink-soft">
-                عرض تفاصيل التقييمات و البلاغات
-              </p>
-            </div>
+    <main className="space-y-6 p-6">
+      <PageHeader active="ratings" />
+      <RatingsStats />
 
-            <div className="flex items-center gap-3">
-              <button className="flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-bright">
-                <Plus className="size-4" /> إضافة تقييم
-              </button>
-              <button className="flex items-center gap-2 rounded-lg border border-brand/60 px-5 py-2.5 text-sm text-brand-bright hover:bg-brand/10">
-                <FolderOutput className="size-4" /> تصدير البيانات
-              </button>
-            </div>
-          </header>
-
-          <StatCards />
-          <RatingsTable />
-        </main>
-      </div>
-    </div>
-  );
+      <section className="space-y-4 rounded-2xl border border-line bg-surface-2 p-4">
+        <TableToolbar />
+        <div className="rounded-xl border border-line bg-surface">
+          <RatingsTable rows={rows} />
+        </div>
+        <TablePagination total={filtered.length} page={page} pageSize={pageSize} />
+      </section>
+    </main>
+  )
 }
