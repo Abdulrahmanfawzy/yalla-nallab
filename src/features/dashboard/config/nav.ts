@@ -49,7 +49,7 @@ export const superAdminNav: NavGroup[] = [
   {
     title: "التقارير و النظام",
     items: [
-      { label: "التقارير و الإحصائيات", href: `${admin}/reports`, icon: ChartLine },
+      { label: "التقارير و الإحصائيات", href: `${admin}/statistics`, icon: ChartLine },
       { label: "الدعم و الشكاوي", href: `${admin}/support`, icon: Headset },
     ],
   },
