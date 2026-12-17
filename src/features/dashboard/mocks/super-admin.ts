@@ -14,7 +14,7 @@ export const superAdminUser: DashboardUser = {
   roleLabel: "المدير الرئيسي",
 }
 
-// Order = visual order from the right (the grid is RTL).
+
 export const superAdminStats: StatItem[] = [
   {
     id: "users",
