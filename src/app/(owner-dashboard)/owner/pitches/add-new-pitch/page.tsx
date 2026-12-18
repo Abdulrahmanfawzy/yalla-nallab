@@ -18,6 +18,7 @@ const sections = [
   {
     title: "المواعيد والسعر",
     summary: "السبت إلى الخميس · 4 م إلى 12 ص · 200 ج / ساعة",
+    href: "/owner/pitches/add-new-pitch/schedule",
   },
 ];
 
@@ -46,7 +47,7 @@ export default function NewPitchPage() {
             ))}
           </div>
 
-          <p className="flex h-[95px] items-center rounded-[16px] border border-notice/40 bg-notice/12 ps-[33px] text-sm text-notice">
+          <p className="flex h-[95px] items-center rounded-[16px] border border-notice/40 bg-notice/12 ps-[33px] text-base text-notice">
             بعد الإرسال، الإدارة هتراجع الملعب قبل ما يظهر للاعبين.
           </p>
         </div>
@@ -54,11 +55,11 @@ export default function NewPitchPage() {
         <div className="mt-[47px] flex flex-wrap items-center justify-between gap-4 lg:ps-[26px] lg:pe-[37px]">
           <Button
             variant="secondary"
-            className="h-12 w-[200px] gap-2 rounded-[14px] border-[#254C40] p-[10px] text-sm font-semibold hover:bg-brand-hover"
+            className="h-12 w-[200px] gap-2 rounded-[14px] border-[#254C40] p-[10px] text-base font-semibold text-ink hover:bg-brand-hover"
           >
             السابق
           </Button>
-          <Button className="h-12 w-[200px] gap-2 rounded-[14px] p-[10px] text-sm font-semibold">
+          <Button className="h-12 w-[200px] gap-2 rounded-[14px] p-[10px] text-base font-semibold ">
             إرسال للمراجعة
           </Button>
         </div>

@@ -67,6 +67,7 @@
   --color-brand-subtle: var(--brand-subtle);
   --color-lime: var(--lime);
   --color-lime-soft: var(--lime-soft);
+  --color-lime-strong: var(--lime-strong);
 
   --color-ink: var(--ink);
   --color-ink-strong: var(--ink-strong);
@@ -299,6 +300,7 @@
   --brand-deep: #1b4b41; /* icon chip background */
   --lime: #b7d978; /* lime accent: icons, active nav indicator */
   --lime-soft: #d4ebaa;
+  --lime-strong: #9ed077; /* active stepper circle + checked checkbox */
   --brand-hover: #1f7a69; 
   --brand-subtle: rgba(35, 139, 120, 0.12); 
 

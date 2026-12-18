@@ -17,7 +17,7 @@ export function FormStepper({ steps, current, className }: FormStepperProps) {
           <li
             key={step}
             aria-current={active ? "step" : undefined}
-            className="relative flex flex-1 flex-col items-center gap-1 text-center"
+            className="relative flex flex-1 flex-col items-center gap-[5px] text-center"
           >
             {index > 0 && (
               <span
@@ -28,12 +28,12 @@ export function FormStepper({ steps, current, className }: FormStepperProps) {
             <span
               className={cn(
                 "grid size-9 place-items-center rounded-full border border-line-strong bg-surface-3 text-sm font-semibold text-ink-soft",
-                active && "border-lime bg-lime text-gray-900"
+                active && "border-lime-strong bg-lime-strong bg-lime text-gray-900"
               )}
             >
               {index + 1}
             </span>
-            <span className="text-xs leading-4 text-ink-soft">{step}</span>
+            <span className="text-[13px] leading-4 text-ink-soft">{step}</span>
           </li>
         )
       })}
