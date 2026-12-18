@@ -16,7 +16,6 @@ import logo from "@/assets/images/logo.png";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-// lucide مفيهاش أيقونة ملعب زي اللي في فيجما، فعملناها بنفس ستايلها
 const Pitch = createLucideIcon("pitch", [
   [
     "rect",
@@ -28,7 +27,6 @@ const Pitch = createLucideIcon("pitch", [
   ["path", { d: "M22 9h-4v6h4", key: "left" }],
 ]);
 
-// المسافات بين العناصر مش متساوية في فيجما
 const items = [
   {
     label: "لوحة التحكم",
@@ -76,7 +74,7 @@ export function OwnerSidebar() {
         />
       </div>
 
-      {/* 207×343 وتحته الخط الفاصل */}
+      {/* line breaker */}
       <nav
         aria-label="القائمة الجانبية"
         className="-me-4 mt-9.5 h-85.75 shrink-0 border-b border-line-strong"
