@@ -13,6 +13,7 @@ const sections = [
   {
     title: "البيانات الأساسية",
     summary: "ملعب النجوم · كرة قدم · 5×5 · الإسكندرية",
+    href: "/owner/pitches/add-new-pitch/basic-info",
   },
   { title: "الصور", summary: "4 صور" },
   {
