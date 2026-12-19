@@ -17,14 +17,15 @@ export type OwnerCourt = {
 }
 
 export type CourtFilters = {
-  sports: { id: number; name: string }[]
+  sports: { id: number; code: string; name_ar: string; name_en: string; icon_url: string | null }[]
 }
 
 export type PitchesSearchParams = {
   search?: string
-  sport_id?: string
+  sports?: string 
   status?: string
   page?: string
+  pageSize?: string
 }
 
 export const statusOptions = [
@@ -32,3 +33,5 @@ export const statusOptions = [
   { value: "active", label: "متاح" },
   { value: "inactive", label: "غير متاح" },
 ] as const
+
+export const PITCHES_PAGE_SIZES = [6, 9, 12]

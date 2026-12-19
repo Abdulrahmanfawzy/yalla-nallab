@@ -1,25 +1,49 @@
 import { apiFetch, BASE_URL } from "@/lib/api"
 import type { CourtFilters, OwnerCourt, PitchesSearchParams } from "./types"
 
-export async function getOwnerCourts(params: PitchesSearchParams) {
+const API_PAGE_SIZE = 24
+const MAX_API_PAGES = 20
+
+async function fetchCourts(params: PitchesSearchParams, sportId: string | undefined, page: number) {
   const qs = new URLSearchParams({
     status: params.status || "all",
-    per_page: "24",
-    page: params.page || "1",
+    per_page: String(API_PAGE_SIZE),
+    page: String(page),
   })
   if (params.search) qs.set("search", params.search)
-  if (params.sport_id) qs.set("sport_id", params.sport_id)
+  if (sportId) qs.set("sport_id", sportId)
 
-  // الـ API بيرجّع array مباشرة، ونحمي نفسنا لو اتفعّل الـ pagination (data.data)
   const data = await apiFetch<OwnerCourt[] | { data: OwnerCourt[] }>(`/owner/courts?${qs}`)
-  const courts = Array.isArray(data) ? data : data.data
-  return courts.map((c) => ({ ...c, image_url: fixImageUrl(c.image_url) }))
+  return Array.isArray(data) ? data : data.data
 }
 
-/**
- * بيوحّد روابط الصور: لو الرابط نسبي أو على localhost أو على نفس السيرفر
- * بنبنيه من BASE_URL ونشيل أي // زيادة في المسار. أي رابط خارجي بيفضل زي ما هو.
- */
+async function fetchAllCourts(params: PitchesSearchParams, sportId?: string) {
+  const all = new Map<number, OwnerCourt>()
+  for (let page = 1; page <= MAX_API_PAGES; page++) {
+    const rows = await fetchCourts(params, sportId, page)
+    const before = all.size
+    for (const c of rows) all.set(c.id, c)
+    if (rows.length === 0 || all.size === before) break
+  }
+  return [...all.values()]
+}
+
+export async function getOwnerCourts(params: PitchesSearchParams) {
+  const ids = [...new Set((params.sports ?? "").split(",").filter(Boolean))]
+
+
+  const lists = ids.length
+    ? await Promise.all(ids.map((id) => fetchAllCourts(params, id)))
+    : [await fetchAllCourts(params)]
+
+  const merged = new Map<number, OwnerCourt>()
+  for (const court of lists.flat()) merged.set(court.id, court)
+
+  return [...merged.values()]
+    .sort((a, b) => b.id - a.id)
+    .map((c) => ({ ...c, image_url: fixImageUrl(c.image_url) }))
+}
+
 function fixImageUrl(url: string | null) {
   if (!url) return null
   const origin = new URL(BASE_URL).origin
@@ -30,7 +54,7 @@ function fixImageUrl(url: string | null) {
     if (!local && u.hostname !== new URL(origin).hostname) return url
     path = u.pathname + u.search
   } catch {
-    // رابط نسبي (مثلاً storage/courts/x.svg) فنكمل عليه كمسار
+   
   }
   return `${origin}/${path.replace(/\/{2,}/g, "/").replace(/^\//, "")}`
 }
