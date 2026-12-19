@@ -1,5 +1,5 @@
 import { apiFetch, BASE_URL } from "@/lib/api"
-import type { CourtFilters, OwnerCourt, PitchesSearchParams } from "./types"
+import type { City, CourtFilters, Governorate, OwnerCourt, PitchesSearchParams } from "./types"
 
 const API_PAGE_SIZE = 24
 const MAX_API_PAGES = 20
@@ -13,9 +13,11 @@ async function fetchCourts(params: PitchesSearchParams, sportId: string | undefi
   if (params.search) qs.set("search", params.search)
   if (sportId) qs.set("sport_id", sportId)
 
+
   const data = await apiFetch<OwnerCourt[] | { data: OwnerCourt[] }>(`/owner/courts?${qs}`)
   return Array.isArray(data) ? data : data.data
 }
+
 
 async function fetchAllCourts(params: PitchesSearchParams, sportId?: string) {
   const all = new Map<number, OwnerCourt>()
@@ -31,7 +33,7 @@ async function fetchAllCourts(params: PitchesSearchParams, sportId?: string) {
 export async function getOwnerCourts(params: PitchesSearchParams) {
   const ids = [...new Set((params.sports ?? "").split(",").filter(Boolean))]
 
-
+ 
   const lists = ids.length
     ? await Promise.all(ids.map((id) => fetchAllCourts(params, id)))
     : [await fetchAllCourts(params)]
@@ -43,6 +45,7 @@ export async function getOwnerCourts(params: PitchesSearchParams) {
     .sort((a, b) => b.id - a.id)
     .map((c) => ({ ...c, image_url: fixImageUrl(c.image_url) }))
 }
+
 
 function fixImageUrl(url: string | null) {
   if (!url) return null
@@ -61,4 +64,14 @@ function fixImageUrl(url: string | null) {
 
 export function getCourtFilters() {
   return apiFetch<CourtFilters>("/user/courts/filters")
+}
+
+const rows = <T,>(d: T[] | { data: T[] }) => (Array.isArray(d) ? d : d.data)
+
+export async function getGovernorates() {
+  return rows(await apiFetch<Governorate[] | { data: Governorate[] }>("/user/governorates"))
+}
+
+export async function listCities(governorateId: number) {
+  return rows(await apiFetch<City[] | { data: City[] }>(`/user/governorates/${governorateId}/cities`))
 }

@@ -15,7 +15,7 @@ export function PitchesToolbar({ sports }: { sports: CourtFilters["sports"] }) {
   const urlSearch = searchParams.get("search") ?? ""
   const [search, setSearch] = useState(urlSearch)
 
-//  search with name
+
   useEffect(() => {
     if (search === urlSearch) return
     const t = setTimeout(() => setParams({ search, page: null }), 400)

@@ -16,9 +16,19 @@ export type OwnerCourt = {
   created_at: string
 }
 
-export type CourtFilters = {
-  sports: { id: number; code: string; name_ar: string; name_en: string; icon_url: string | null }[]
+export type SportFormat = { id: number; name_ar: string; min_players?: number; max_players?: number }
+export type Sport = {
+  id: number
+  code: string
+  name_ar: string
+  name_en: string
+  icon_url: string | null
+  formats: SportFormat[]
 }
+export type Amenity = { id: number; name?: string; name_ar?: string; icon?: string | null }
+export type CourtFilters = { sports: Sport[]; amenities?: Amenity[] }
+export type Governorate = { id: number; name_ar: string }
+export type City = { id: number; governorate_id: number; name_ar: string }
 
 export type PitchesSearchParams = {
   search?: string
