@@ -20,7 +20,7 @@ export type DashboardUser = {
   avatarSrc?: string
 }
 
-export type StatTone = "brand" | "amber" | "lime"
+export type StatTone = "brand" | "amber" | "lime" | "danger" | "neutral"
 
 export type StatItem = {
   id: string
@@ -30,7 +30,8 @@ export type StatItem = {
   valueDir?: "ltr"
   hint: string
   icon: LucideIcon
-  tone: StatTone
+  tone: StatTone,
+  cardClassName?: string
 }
 
 export type TrendPeriod = "week" | "month" | "year"
