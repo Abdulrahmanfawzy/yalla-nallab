@@ -10,7 +10,6 @@ export class ApiError extends Error {
   }
 }
 
-/** fetch للسيرفر فقط: بيقرأ التوكن من cookie اسمه owner_token ويرجّع data من الـ envelope. */
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = (await cookies()).get("owner_token")?.value
 
