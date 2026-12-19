@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { LogOut } from "lucide-react"
 
-import logo from "@/assets/symbol-dark 1.svg"
+import logo from "@/assets/images/logo.png"
 
 import type { DashboardRole } from "../../types"
 import { SidebarNav } from "./sidebar-nav"
