@@ -18,6 +18,7 @@ type SelectProps<T extends string> = {
   highlighted?: boolean
   size?: "md" | "sm"
   className?: string
+  contentClassName?: string 
 }
 
 const sizes = {
@@ -33,6 +34,7 @@ export function Select<T extends string>({
   highlighted = false,
   size = "md",
   className,
+  contentClassName,
 }: SelectProps<T>) {
   return (
     <SelectPrimitive.Root
@@ -65,7 +67,12 @@ export function Select<T extends string>({
           alignItemWithTrigger={false}
           className="z-50"
         >
-          <SelectPrimitive.Popup className="min-w-(--anchor-width) border border-line-strong bg-surface-3 shadow-[0_4px_7px] shadow-brand/30 outline-hidden">
+       <SelectPrimitive.Popup
+  className={cn(
+    "min-w-(--anchor-width) border border-line-strong bg-surface-3 shadow-[0_4px_7px] shadow-brand/30 outline-hidden",
+    contentClassName, // 
+  )}
+>
             <SelectPrimitive.List className="flex flex-col gap-2 py-px">
               {options.map((option) => (
                 <SelectPrimitive.Item
