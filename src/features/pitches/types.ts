@@ -61,7 +61,7 @@ export type OwnerCourtDetails = {
     governorate: string
     governorate_id: number
   }
-  images: unknown[]
+  images: CourtImage[]
   amenities: Amenity[]
   schedule: {
     working_days: number[]
@@ -69,8 +69,12 @@ export type OwnerCourtDetails = {
     slot_duration_minutes: number
     base_hourly_rate: number
     currency: string
+    peak_hour: string | null
+    peak_hourly_rate: number | null
     peak_pricing_rules: { day_of_week: number; starts_at: string; ends_at: string; hourly_rate: number }[]
     auto_accept_bookings: boolean
   }
   status: string
 }
+
+export type CourtImage = { id: number; url: string; is_primary: boolean; sort_order: number }

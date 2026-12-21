@@ -47,7 +47,7 @@ export async function getOwnerCourts(params: PitchesSearchParams) {
 }
 
 
-function fixImageUrl(url: string | null) {
+export function fixImageUrl(url: string | null) {
   if (!url) return null
   const origin = new URL(BASE_URL).origin
   let path = url

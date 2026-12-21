@@ -13,10 +13,10 @@ export default async function PitchDetailsPage({ params }: { params: Promise<{ i
     throw e
   })
 
-  // لو دول فشلوا الصفحة تفضل شغالة
+ 
   const [filters, list] = await Promise.all([
     getCourtFilters().catch(() => null),
-    // مؤقتاً: صورة الغلاف من الـ list لحد ما نعرف شكل images
+    
     getOwnerCourts({}).catch(() => []),
   ])
 

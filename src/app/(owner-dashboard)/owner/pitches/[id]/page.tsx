@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation"
 
-import { getCourtFilters, getOwnerCourt, getOwnerCourts } from "@/features/pitches/api"
+import { fixImageUrl, getCourtFilters, getGovernorates, getOwnerCourt } from "@/features/pitches/api"
 import { PitchDetails } from "@/features/pitches/components/pitch-details"
 import { ApiError } from "@/lib/api"
 
@@ -12,23 +12,25 @@ export default async function PitchDetailsPage({ params }: { params: Promise<{ i
     if (e instanceof ApiError && e.status === 404) notFound()
     throw e
   })
+  court.images = court.images.map((i) => ({ ...i, url: fixImageUrl(i.url) ?? i.url }))
 
- 
-  const [filters, list] = await Promise.all([
+  // لو دول فشلوا الصفحة تفضل شغالة
+  const [filters, governorates] = await Promise.all([
     getCourtFilters().catch(() => null),
-   
-    getOwnerCourts({}).catch(() => []),
+    getGovernorates().catch(() => []),
   ])
 
- 
   const all = filters?.amenities ?? []
   const amenities = [...all, ...court.amenities.filter((a) => !all.some((x) => x.id === a.id))]
 
   return (
     <PitchDetails
+      // key بيتغير لما الداتا تتغير بعد الحفظ، فالفورم يتبني من جديد بالقيم الجديدة
+      key={JSON.stringify(court)}
       court={court}
       amenities={amenities}
-      coverUrl={list.find((c) => c.id === id)?.image_url ?? null}
+      sports={filters?.sports ?? []}
+      governorates={governorates}
     />
   )
 }
