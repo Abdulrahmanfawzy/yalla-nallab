@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache"
 import { bookings } from "./data"
 import type { BookingFormValues } from "./types"
 
-const ROUTE = "/booking"
+const ROUTE = "/owner/bookings" 
 
 export async function updateBooking(id: string, values: BookingFormValues) {
   const booking = bookings.find((b) => b.id === id)
