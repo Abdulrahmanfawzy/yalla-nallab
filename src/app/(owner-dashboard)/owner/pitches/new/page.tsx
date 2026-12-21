@@ -1,19 +1,30 @@
-import { getCourtFilters, getGovernorates } from "@/features/pitches/api"
-import { AddPitchWizard } from "@/features/pitches/components/add-pitch/add-pitch-wizard"
+import { notFound } from "next/navigation"
 
-export default async function NewPitchPage() {
-  const [filters, governorates] = await Promise.allSettled([getCourtFilters(), getGovernorates()])
+import { getCourtFilters, getOwnerCourt, getOwnerCourts } from "@/features/pitches/api"
+import { PitchDetails } from "@/features/pitches/components/pitch-details"
+import { ApiError } from "@/lib/api"
 
-  if (filters.status === "rejected" || governorates.status === "rejected") {
-    const reason = filters.status === "rejected" ? filters.reason : (governorates as PromiseRejectedResult).reason
-    return (
-      <p className="py-16 text-center text-muted-foreground">
-        {reason instanceof Error ? reason.message : "تعذر تحميل بيانات الملعب"}
-      </p>
-    )
-  }
+export default async function PitchDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+  const id = Number((await params).id)
+  if (!Number.isInteger(id)) notFound()
+
+  const court = await getOwnerCourt(id).catch((e) => {
+    if (e instanceof ApiError && e.status === 404) notFound()
+    throw e
+  })
+
+  // لو دول فشلوا الصفحة تفضل شغالة
+  const [filters, list] = await Promise.all([
+    getCourtFilters().catch(() => null),
+    // مؤقتاً: صورة الغلاف من الـ list لحد ما نعرف شكل images
+    getOwnerCourts({}).catch(() => []),
+  ])
 
   return (
-    <AddPitchWizard filters={filters.value} governorates={governorates.value} />
+    <PitchDetails
+      court={court}
+      amenities={filters?.amenities ?? court.amenities}
+      coverUrl={list.find((c) => c.id === id)?.image_url ?? null}
+    />
   )
 }

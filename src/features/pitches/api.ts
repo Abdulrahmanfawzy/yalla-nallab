@@ -75,3 +75,7 @@ export async function getGovernorates() {
 export async function listCities(governorateId: number) {
   return rows(await apiFetch<City[] | { data: City[] }>(`/user/governorates/${governorateId}/cities`))
 }
+
+export function getOwnerCourt(id: number) {
+  return apiFetch<import("./types").OwnerCourtDetails>(`/owner/courts/${id}`)
+}

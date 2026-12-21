@@ -23,15 +23,15 @@ export const emptyDraft: Draft = {
   price: "", peakPrice: "", autoAccept: true,
 }
 
-/** الترتيب بيبدأ بالسبت زي التصميم. 0 = الأحد (ترقيم JS/Laravel): لو الباك إند مختلف عدّل value هنا بس. */
+
 export const DAYS = [
-  { value: 6, label: "السبت" },
-  { value: 0, label: "الأحد" },
-  { value: 1, label: "الإثنين" },
-  { value: 2, label: "الثلاثاء" },
-  { value: 3, label: "الأربعاء" },
-  { value: 4, label: "الخميس" },
-  { value: 5, label: "الجمعة" },
+  { value: 0, label: "السبت" },
+  { value: 1, label: "الأحد" },
+  { value: 2, label: "الإثنين" },
+  { value: 3, label: "الثلاثاء" },
+  { value: 4, label: "الأربعاء" },
+  { value: 5, label: "الخميس" },
+  { value: 6, label: "الجمعة" },
 ]
 
 export const SLOT_OPTIONS = [
@@ -97,7 +97,6 @@ export function buildFormData(d: Draft) {
   f.set("base_hourly_rate", d.price)
   f.set("auto_accept_bookings", d.autoAccept ? "1" : "0")
   d.images.forEach((img, i) => f.append(`images[${i}]`, img))
-  // TODO: سعر الذروة (d.peakPrice) متبعتش لأن الـ POST في الـ collection مفيهوش حقل ليه.
-  // الـ GET بيرجّعه كـ schedule.peak_pricing_rules[{day_of_week, starts_at, ends_at, hourly_rate}].
+
   return f
 }
