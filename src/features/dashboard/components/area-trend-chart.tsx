@@ -14,6 +14,10 @@ import {
 import type { TrendPoint } from "../types"
 
 const AXIS_TICK = { fill: "var(--ink-soft)", fontSize: 12 }
+const X_AXIS_TICK = {
+  ...AXIS_TICK,
+  style: { direction: "rtl", unicodeBidi: "isolate" },
+} as const
 
 const yFormatters = {
   thousands: (value: number) => (value === 0 ? "0" : `${value / 1000}k`),
@@ -71,7 +75,7 @@ export function AreaTrendChart({
             padding={{ left: 8, right: 8 }}
             axisLine={false}
             tickLine={false}
-            tick={AXIS_TICK}
+            tick={X_AXIS_TICK}
             tickMargin={12}
           />
 
