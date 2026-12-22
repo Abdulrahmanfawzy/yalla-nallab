@@ -1,8 +1,11 @@
 import type { ReactNode } from "react"
 import { DashboardShell } from "@/features/dashboard/components/shell/dashboard-shell"
-import { ownerUser } from "@/features/dashboard/mocks/owner"
+// import { ownerUser } from "@/features/dashboard/mocks/owner"
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
+import { OwnerSidebar } from "./components/owner-sidebar";
+import { Header } from "@/components/layout/header";
+import { ownerUser } from "@/features/dashboard/mocks/owner";
 
 
  export default async function OwnerDashboardLayout({
