@@ -4,6 +4,7 @@ import { Check } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Chip, Field, controlClass } from "./fields"
+import { FormSelect, NumberField } from "./form-controls"
 import { DAYS, HOUR_OPTIONS, SLOT_OPTIONS, type Draft } from "./draft"
 
 export function StepSchedule({ draft, patch }: { draft: Draft; patch: (p: Partial<Draft>) => void }) {
@@ -27,39 +28,25 @@ export function StepSchedule({ draft, patch }: { draft: Draft; patch: (p: Partia
 
       <div className="grid gap-6 md:grid-cols-3">
         <Field label="من الساعة">
-          <select className={controlClass} value={draft.opensAt} onChange={(e) => patch({ opensAt: e.target.value })}>
-            <option value="">اختر</option>
-            {HOUR_OPTIONS.map((h) => (
-              <option key={h.value} value={h.value}>{h.label}</option>
-            ))}
-          </select>
+          <FormSelect ariaLabel="من الساعة" value={draft.opensAt} options={[{ value: "", label: "اختر" }, ...HOUR_OPTIONS]} onValueChange={(v) => patch({ opensAt: v })} />
         </Field>
         <Field label="إلى الساعة">
-          <select className={controlClass} value={draft.closesAt} onChange={(e) => patch({ closesAt: e.target.value })}>
-            <option value="">اختر</option>
-            {HOUR_OPTIONS.filter((h) => h.value > draft.opensAt).map((h) => (
-              <option key={h.value} value={h.value}>{h.label}</option>
-            ))}
-          </select>
+          <FormSelect ariaLabel="إلى الساعة" value={draft.closesAt} options={[{ value: "", label: "اختر" }, ...HOUR_OPTIONS.filter((h) => h.value > draft.opensAt)]} onValueChange={(v) => patch({ closesAt: v })} />
         </Field>
         <Field label="مدة الحجز">
-          <select className={controlClass} value={draft.slotMinutes} onChange={(e) => patch({ slotMinutes: e.target.value })}>
-            {SLOT_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>{o.label}</option>
-            ))}
-          </select>
+          <FormSelect ariaLabel="مدة الحجز" value={draft.slotMinutes} options={SLOT_OPTIONS} onValueChange={(v) => patch({ slotMinutes: v })} />
         </Field>
 
         <Field label="سعر الساعة (ج)">
-          <input
-            type="number" min={0} inputMode="numeric" className={controlClass}
-            value={draft.price} onChange={(e) => patch({ price: e.target.value })}
+          <NumberField
+            className={controlClass}
+            value={draft.price} onValueChange={(v) => patch({ price: v })}
           />
         </Field>
         <Field label="سعر الساعة وقت الذروة (ج)">
-          <input
-            type="number" min={0} inputMode="numeric" className={controlClass}
-            value={draft.peakPrice} onChange={(e) => patch({ peakPrice: e.target.value })}
+          <NumberField
+            className={controlClass}
+            value={draft.peakPrice} onValueChange={(v) => patch({ peakPrice: v })}
           />
         </Field>
       </div>
