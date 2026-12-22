@@ -5,7 +5,8 @@ import type { StatItem, StatTone } from "../types"
 const toneStyles: Record<StatTone, string> = {
   brand: "bg-brand/40 text-lime-soft",
   amber: "bg-amber-700/40 text-amber-300",
-  lime: "bg-lime/22 text-lime-soft",
+  lime: "bg-lime/22 text-lime",
+  danger: "bg-danger/40 text-danger",
 }
 
 export function StatCard({
@@ -18,7 +19,7 @@ export function StatCard({
 }: StatItem) {
   return (
     <article className="flex gap-4 rounded-xl border border-line-strong bg-card p-6">
-      {/* Icon first = right side in RTL */}
+    
       <div
         className={cn(
           "flex h-10 w-11 shrink-0 items-center justify-center rounded-lg",
@@ -34,12 +35,12 @@ export function StatCard({
           dir={valueDir}
           className={cn(
             "text-title font-bold text-ink",
-            valueDir === "ltr" && "text-end",
+            valueDir === "ltr" && "text-center",
           )}
         >
           {value}
         </p>
-        <p className="text-sm whitespace-nowrap text-lime-soft">{hint}</p>
+        <p className="text-sm  text-lime">{hint}</p>
       </div>
     </article>
   )

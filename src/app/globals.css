@@ -10,6 +10,8 @@
 ========================================= */
 
 @theme inline {
+  --color-brand-line: var(--brand-line);
+--color-elevated: var(--elevated);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -47,6 +49,7 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
+  --color-notice: var(--notice);
   --color-info: var(--info);
 
   /* Yalla Nallab palette colors */
@@ -65,6 +68,8 @@
   --color-brand-deep: var(--brand-deep);
   --color-brand-subtle: var(--brand-subtle);
   --color-lime: var(--lime);
+  --color-lime-soft: var(--lime-soft);
+  --color-lime-strong: var(--lime-strong);
 
   --color-ink: var(--ink);
   --color-ink-strong: var(--ink-strong);
@@ -271,6 +276,8 @@
 
 
 :root {
+  --brand-line: #176b5d;
+--elevated: #30413a;
   /* ---------- Page + field ---------- */
   --page: #121b19; /* app / page background */
   --field: #12231f; /* input, textarea, select fill */
@@ -296,6 +303,8 @@
   --brand-bright: #34d399; /* input value text, links, active icon */
   --brand-deep: #1b4b41; /* icon chip background */
   --lime: #b7d978; /* lime accent: icons, active nav indicator */
+  --lime-soft: #d4ebaa;
+  --lime-strong: #9ed077; /* active stepper circle + checked checkbox */
   --brand-hover: #1f7a69; 
   --brand-subtle: rgba(35, 139, 120, 0.12); 
 
@@ -311,6 +320,7 @@
   --success: #34d399; 
   --warning: #f5a524;
   --info: #60a5fa; 
+  --notice: #f2c94c; /*yellow warnning in add-new-pitch  page*/
 
   
   --gray-50: #f3f6f4; 
