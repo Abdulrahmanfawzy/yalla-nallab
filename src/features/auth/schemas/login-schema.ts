@@ -1,10 +1,10 @@
+
 import { z } from "zod";
 
 export const loginSchema = z.object({
-  email: z
+  identifier: z
     .string()
-    .min(1, "البريد الإلكتروني مطلوب")
-    .email("البريد الإلكتروني غير صحيح"),
+    .min(1, "البريد الإلكتروني أو رقم الهاتف مطلوب"),
 
   password: z
     .string()
