@@ -170,7 +170,7 @@ export function PitchDetails({ court, amenities, sports, governorates }: Props) 
               value={govId}
               onChange={(e) => {
                 setGovId(Number(e.target.value))
-                setCities([]) // نفضّي المدن لحد ما مدن المحافظة الجديدة توصل
+                setCities([]) 
               }}
             >
               {governorates.map((g) => <option key={g.id} value={g.id}>{g.name_ar}</option>)}
@@ -268,7 +268,7 @@ function ImagesSection({ court }: { court: OwnerCourtDetails }) {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {images.map((img) => (
           <div key={img.id} className="flex flex-col gap-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+         
             <img src={img.url} alt={court.name} className="h-44 w-full rounded-[14px] object-cover" />
             {img.is_primary && <span className="text-label-sm text-brand">الصورة الرئيسية</span>}
             {editing && (
@@ -301,7 +301,7 @@ function ImagesSection({ court }: { court: OwnerCourtDetails }) {
               const file = e.target.files?.[0]
               if (!file) return
               const fd = new FormData()
-              fd.append("images[0]", file) // نفس اسم الحقل في Postman
+              fd.append("images[0]", file) 
               fd.append("alt_text", court.name)
               fd.append("set_primary", images.length === 0 ? "1" : "0")
               run(() => uploadImage(court.id, fd), undefined, "تم رفع الصورة")

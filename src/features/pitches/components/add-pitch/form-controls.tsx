@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 
-import { Select } from "@/features/users/components/users-select"
+import { Select } from "./pitch-select"
 
 
 export function toEnglishDigits(v: string) {
@@ -14,7 +14,7 @@ export function toEnglishDigits(v: string) {
 
 type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "value" | "defaultValue" | "onChange">
 
-/** حقل رقم بيقبل كيبورد عربي (type="number" بيرفض الأرقام العربية). شغال controlled أو uncontrolled. */
+
 export function NumberField({
   value, defaultValue, onValueChange, ...rest
 }: InputProps & { value?: string | number; defaultValue?: string | number; onValueChange?: (v: string) => void }) {
@@ -37,12 +37,12 @@ export function NumberField({
 
 type Option = { value: string; label: string }
 
-/** Select بنفس ستايل المشروع + hidden input عشان يتبعت مع الفورم باسمه. */
 export function FormSelect({
-  name, value, defaultValue, onValueChange, options, ariaLabel,
+  name, value, defaultValue, onValueChange, options, ariaLabel, compact,
 }: {
   name?: string; value?: string; defaultValue?: string; ariaLabel: string
   options: Option[]; onValueChange?: (v: string) => void
+  compact?: boolean
 }) {
   const [inner, setInner] = useState(defaultValue ?? options[0]?.value ?? "")
   const current = value ?? inner
@@ -52,6 +52,7 @@ export function FormSelect({
         ariaLabel={ariaLabel}
         value={current}
         options={options}
+        compact={compact}
         onValueChange={(v) => {
           setInner(v)
           onValueChange?.(v)

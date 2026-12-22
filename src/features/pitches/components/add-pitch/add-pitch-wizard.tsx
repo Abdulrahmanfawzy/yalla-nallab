@@ -109,7 +109,7 @@ export function AddPitchWizard({ filters, governorates }: { filters: CourtFilter
     daysLabel(draft.workingDays),
     draft.opensAt && draft.closesAt ? `${hourLabel(draft.opensAt)} إلى ${hourLabel(draft.closesAt)}` : null,
     `${draft.price || 0} ج / ساعة`,
-    draft.peakPrice ? `الذروة ${draft.peakPrice} ج` : null,
+    draft.peakHour && draft.peakPrice ? `الذروة ${hourLabel(draft.peakHour)}: ${draft.peakPrice} ج` : null,
   ].filter(Boolean).join(" · ")
 
   return (
