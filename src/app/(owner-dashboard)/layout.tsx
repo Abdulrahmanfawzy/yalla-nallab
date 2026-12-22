@@ -16,8 +16,13 @@ import { redirect } from "next/navigation";
     redirect("/login");
   }
   return (
-    <DashboardShell role="owner" user={ownerUser}>
-      {children}
-    </DashboardShell>
+    <div className="flex min-h-dvh bg-background text-ink">
+      <OwnerSidebar />
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Header role="owner" user={ownerUser} showBreadcrumb />
+        <main className="flex flex-1 flex-col">{children}</main>
+      </div>
+    </div>
   )
 }

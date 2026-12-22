@@ -29,14 +29,14 @@ export const superAdminNav: NavGroup[] = [
       { label: "إدارة الملاعب", href: `${admin}/venue`, icon: Goal },
       { label: "إدارة الحجوزات", href: `${admin}/booking`, icon: CalendarCheck },
       { label: "إدارة الرياضات", href: `${admin}/sports`, icon: Volleyball },
-      { label: "إدارة المبارات و الفرق", href: `${admin}/matches-teams`, icon: Trophy },
+      { label: "إدارة المباريات و الفرق", href: `${admin}/matches-teams`, icon: Trophy },
     ],
   },
   {
     title: "الإدارة المالية",
     items: [
       { label: "المدفوعات و المعاملات", href: `${admin}/payments-transactions`, icon: Wallet },
-      { label: "طلبات الاسترداد و التأمين", href: `${admin}/refund-requests`, icon: ShieldCheck },
+      { label: "طلبات الاسترداد  ", href: `${admin}/refund-requests`, icon: ShieldCheck },
     ],
   },
   {
@@ -50,7 +50,7 @@ export const superAdminNav: NavGroup[] = [
     title: "التقارير و النظام",
     items: [
       { label: "التقارير و الإحصائيات", href: `${admin}/statistics`, icon: ChartLine },
-      { label: "الدعم و الشكاوي", href: `${admin}/complaints`, icon: Headset },
+      { label: "الدعم و الشكاوي", href: `${admin}/support`, icon: Headset },
     ],
   },
 ]
