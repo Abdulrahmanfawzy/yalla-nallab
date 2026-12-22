@@ -6,10 +6,11 @@ import { Input } from "@/components/ui/input"
 type HeaderProps = {
   title: string
   breadcrumb: string
-  parent?: string   // ← ضيفي السطر ده
+  parent?: string  
+  role: "owner" | "super-admin"
 }
 
-export function Header({ title, breadcrumb, parent = "الرئيسية" }: HeaderProps) {   // ← وضيفي parent هنا
+export function Header({ title, breadcrumb,role, parent = "الرئيسية" }: HeaderProps) {   
   return (
     <header className="flex h-[104px] w-full items-center justify-between gap-4 border-b border-line bg-surface-2 ps-8 pe-8">
       <div className="space-y-1">
