@@ -1,12 +1,13 @@
 import { Suspense } from "react"
+import { redirect } from "next/navigation"
 import { Skeleton } from "@/components/ui/skeleton"
-import { bookings } from "../data"
 import {
   applyFilters,
   paginate,
   parseFilters,
   type RawParams,
 } from "../filters"
+import { getOwnerBookings } from "../api/booking.service"
 import { ActiveFilters } from "./active-filters"
 import { BookingTable } from "./booking-table"
 import { EmptyState } from "./empty-state"
@@ -20,6 +21,10 @@ type BookingListProps = {
 
 async function BookingResults({ searchParams }: BookingListProps) {
   const params = await searchParams
+
+  const bookings = await getOwnerBookings()
+  if (!bookings) redirect("/login")
+
   const q = params.q?.trim() ?? ""
   const filtered = applyFilters(bookings, q, parseFilters(params))
   const result = paginate(filtered, params.page, params.size)
