@@ -47,7 +47,7 @@ export async function getOwnerCourts(params: PitchesSearchParams) {
 }
 
 
-function fixImageUrl(url: string | null) {
+export function fixImageUrl(url: string | null) {
   if (!url) return null
   const origin = new URL(BASE_URL).origin
   let path = url
@@ -74,4 +74,8 @@ export async function getGovernorates() {
 
 export async function listCities(governorateId: number) {
   return rows(await apiFetch<City[] | { data: City[] }>(`/user/governorates/${governorateId}/cities`))
+}
+
+export function getOwnerCourt(id: number) {
+  return apiFetch<import("./types").OwnerCourtDetails>(`/owner/courts/${id}`)
 }

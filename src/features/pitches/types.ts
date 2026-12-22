@@ -45,3 +45,36 @@ export const statusOptions = [
 ] as const
 
 export const PITCHES_PAGE_SIZES = [6, 9, 12]
+
+export type OwnerCourtDetails = {
+  id: number
+  name: string
+  description: string | null
+  sport: string
+  sport_format: { id: number; name: string; min_players: number; max_players: number }
+  venue: {
+    id: number
+    name: string
+    address: string
+    city: string
+    city_id: number
+    governorate: string
+    governorate_id: number
+  }
+  images: CourtImage[]
+  amenities: Amenity[]
+  schedule: {
+    working_days: number[]
+    operating_hours: { day_of_week: number; opens_at: string; closes_at: string; is_closed: boolean }[]
+    slot_duration_minutes: number
+    base_hourly_rate: number
+    currency: string
+    peak_hour: string | null
+    peak_hourly_rate: number | null
+    peak_pricing_rules: { day_of_week: number; starts_at: string; ends_at: string; hourly_rate: number }[]
+    auto_accept_bookings: boolean
+  }
+  status: string
+}
+
+export type CourtImage = { id: number; url: string; is_primary: boolean; sort_order: number }

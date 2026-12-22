@@ -86,7 +86,7 @@ export function AddPitchWizard({ filters, governorates }: { filters: CourtFilter
     }
     setSubmitting(true)
     try {
-      const res = await fetch("/api/owner/courts", { method: "POST", body: buildFormData(draft) })
+      const res = await fetch("/owner/courts", { method: "POST", body: buildFormData(draft) })
       const body = await res.json().catch(() => null)
       if (!res.ok || !body?.success) {
         const first = body?.errors ? (Object.values(body.errors).flat()[0] as string | undefined) : undefined

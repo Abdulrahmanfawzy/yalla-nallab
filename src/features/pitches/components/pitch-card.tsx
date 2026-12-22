@@ -27,7 +27,7 @@ export function PitchCard({ court }: { court: OwnerCourt }) {
     <article className="flex flex-col gap-4 overflow-hidden rounded-[14px] border-[0.8px] border-surface-4 bg-surface p-3">
       <div className="h-36 w-full overflow-hidden rounded-[12px] bg-surface-3">
         {court.image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
+         
           <img src={court.image_url} alt={court.name} className="size-full object-cover" />
         ) : (
           <div className="flex size-full items-center justify-center text-muted-foreground">
@@ -81,20 +81,12 @@ export function PitchCard({ court }: { court: OwnerCourt }) {
         {court.price_per_hour.toLocaleString("en-US")} ج/ساعة
       </p>
 
-      <div className="flex gap-3">
-        <Link
-          href={`/owner/pitches/${court.id}/schedule`}
-          className={cn(buttonVariants(), "h-11 flex-1 rounded-[14px] bg-brand text-ink-strong hover:bg-brand/90")}
-        >
-          المواعيد والأسعار
-        </Link>
-        <Link
-          href={`/owner/pitches/${court.id}/edit`}
-          className={cn(buttonVariants({ variant: "outline" }), "h-11 flex-1 rounded-[14px]")}
-        >
-          تعديل
-        </Link>
-      </div>
+      <Link
+        href={`/owner/pitches/${court.id}`}
+        className={cn(buttonVariants(), "h-11 w-full rounded-[14px] bg-brand text-ink-strong hover:bg-brand/90")}
+      >
+        عرض التفاصيل
+      </Link>
     </article>
   )
 }
