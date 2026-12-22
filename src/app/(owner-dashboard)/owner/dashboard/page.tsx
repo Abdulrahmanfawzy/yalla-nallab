@@ -13,17 +13,36 @@ import {
   ownerStats,
 } from "@/features/dashboard/mocks/owner"
 import { recentBookings } from "@/features/dashboard/mocks/shared"
+import { DateRangeFilter } from "@/features/dashboard/components/date-range-filter";
+import { getOwnerDashboard } from "@/features/dashboard/api/dashboard.api";
 
 export const metadata: Metadata = { title: "لوحة التحكم | يلا نلعب" }
 
-export default function OwnerDashboardPage() {
+type Props = {
+  searchParams: Promise<{
+    from?: string;
+    to?: string;
+  }>;
+};
+
+export default async function OwnerDashboardPage({ searchParams }: Props) {
+   const params = await searchParams;
+  
+  const from = params.from || "2026-12-01";
+  const to = params.to || "2026-12-19";
+
+  const dashboard = await getOwnerDashboard({ from, to });
+  const data = dashboard.data;
   return (
     <>
-      <PageIntro
+      
+  <div className="flex justify-between items-center  flex-wrap">
+<PageIntro
         title="مرحبا بك في يلا نلعب"
         description="نظرة عامة علي أداء المنصة و جميع الانشطة"
       />
-
+      <DateRangeFilter/>
+  </div>
       <StatsGrid stats={ownerStats} />
 
       <div className="grid gap-6 xl:grid-cols-[647fr_460fr]">
