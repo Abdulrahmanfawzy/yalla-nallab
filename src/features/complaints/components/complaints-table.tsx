@@ -24,9 +24,9 @@ const statusTones: Record<ComplaintStatus, BadgeTone> = {
 }
 
 const priorityColors: Record<ComplaintPriority, string> = {
-  high: "text-[#aa4434]",
-  medium: "text-[#f80]",
-  low: "text-lime-soft",
+  high: "text-danger/50",
+  medium: "text-amber-500",
+  low: "text-lime",
 }
 
 const cell =
