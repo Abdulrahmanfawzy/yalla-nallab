@@ -1,4 +1,4 @@
-// app/owner/bookings/page.tsx
+
 import type { Metadata } from "next"
 
 import { PageIntro } from "@/features/dashboard/components/page-intro"

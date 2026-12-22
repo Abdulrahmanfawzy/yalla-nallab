@@ -14,7 +14,6 @@ import {
 import { cn } from "cn"
 import { deleteBooking, updateBooking } from "../actions"
 import {
-  bookingStatusLabels,
   formatDuration,
   paymentMethodLabels,
   type Booking,
@@ -29,8 +28,16 @@ type BookingTableProps = {
   bookings: Booking[]
 }
 
+const statusLabels: Record<BookingStatus, string> = {
+  completed: "مكتمل",
+  confirmed: "مؤكد",
+  pending: "قيد الانتظار",
+  cancelled: "ملغي",
+}
+
 const statusStyles: Record<BookingStatus, string> = {
   completed: "border-transparent bg-brand-deep text-brand-bright",
+  confirmed: "border-transparent bg-blue-500/20 text-blue-300",
   pending: "border-transparent bg-warning/20 text-warning",
   cancelled: "border-transparent bg-danger-deep text-red-200",
 }
@@ -53,9 +60,9 @@ export function BookingTable({ bookings }: BookingTableProps) {
 
   return (
     <>
-      <Table className="table-fixed">
+      <Table className="min-w-max" style={{ tableLayout: "auto" }}>
         <TableHeader>
-          <TableRow className="[&>th]:text-start">
+          <TableRow className="[&>th]:whitespace-nowrap [&>th]:px-3 [&>th]:text-start">
             <TableHead>رقم الحجز</TableHead>
             <TableHead>اسم المستخدم</TableHead>
             <TableHead>الرياضة</TableHead>
@@ -67,11 +74,11 @@ export function BookingTable({ bookings }: BookingTableProps) {
             <TableHead>الإجراءات</TableHead>
           </TableRow>
         </TableHeader>
-        <TableBody className="[&_td]:text-start">
+        <TableBody className="[&_td]:whitespace-nowrap [&_td]:px-3 [&_td]:text-start">
           {bookings.map((booking) => (
             <TableRow key={booking.id}>
               <TableCell className="text-label-md text-brand-bright">
-                {booking.code}
+                <span dir="ltr">{booking.code}</span>
               </TableCell>
               <TableCell className="text-label-md">
                 {booking.userName}
@@ -87,14 +94,16 @@ export function BookingTable({ bookings }: BookingTableProps) {
                 {booking.amount.toLocaleString("ar-EG")} ج.م
               </TableCell>
               <TableCell className="text-label-md">
-                {paymentMethodLabels[booking.paymentMethod]}
+                {booking.paymentMethod
+                  ? paymentMethodLabels[booking.paymentMethod]
+                  : "غير محدد"}
               </TableCell>
               <TableCell>
                 <Badge
                   variant="outline"
                   className={cn(statusStyles[booking.status])}
                 >
-                  {bookingStatusLabels[booking.status]}
+                  {statusLabels[booking.status]}
                 </Badge>
               </TableCell>
               <TableCell>
