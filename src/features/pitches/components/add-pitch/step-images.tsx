@@ -41,7 +41,7 @@ export function StepImages({ draft, patch }: { draft: Draft; patch: (p: Partial<
     <div className="flex flex-col gap-6">
       <h2 className="text-label-lg font-semibold">صور الملعب</h2>
 
-      <div className="flex h-72 items-center justify-center overflow-hidden rounded-[14px] bg-surface-3">
+      <div className="flex h-52 sm:h-72 items-center justify-center overflow-hidden rounded-[14px] bg-surface-3">
         {urls[0] ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={urls[0]} alt="الصورة الرئيسية" className="size-full object-cover" />
@@ -50,9 +50,9 @@ export function StepImages({ draft, patch }: { draft: Draft; patch: (p: Partial<
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">
         {urls.map((url, i) => (
-          <div key={url} className={cn("group relative h-44 overflow-hidden rounded-[14px]", i === 0 && "ring-2 ring-brand")}>
+          <div key={url} className={cn("group relative h-32 sm:h-44 overflow-hidden rounded-[14px]", i === 0 && "ring-2 ring-brand")}>
             <button type="button" onClick={() => makePrimary(i)} className="size-full" aria-label="اجعلها الصورة الرئيسية">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={url} alt="" className="size-full object-cover" />
@@ -74,7 +74,7 @@ export function StepImages({ draft, patch }: { draft: Draft; patch: (p: Partial<
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="flex h-44 items-center justify-center rounded-[14px] border border-dashed border-surface-4 text-muted-foreground hover:bg-surface-3"
+            className="flex h-32 sm:h-44 items-center justify-center rounded-[14px] border border-dashed border-surface-4 text-muted-foreground hover:bg-surface-3"
             aria-label="إضافة صور"
           >
             <Plus className="size-8" />

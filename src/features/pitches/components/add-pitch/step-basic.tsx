@@ -55,7 +55,7 @@ export function StepBasic({ draft, patch, filters, governorates, cities, citiesL
             ))}
           </select>
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           <Field label="المحافظة">
             <select className={controlClass} value={draft.governorateId} onChange={(e) => onGovernorate(e.target.value)}>
               <option value="">اختر</option>

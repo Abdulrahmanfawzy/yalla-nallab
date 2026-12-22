@@ -41,7 +41,7 @@ function Section({ title, onSave, children }: { title: string; onSave: (fd: Form
         const fd = new FormData(e.currentTarget)
         run(() => onSave(fd), () => setEditing(false))
       }}
-      className="flex flex-col gap-6 rounded-[14px] border border-surface-4 bg-surface p-6"
+      className="flex flex-col gap-6 rounded-[14px] border border-surface-4 bg-surface p-4 sm:p-6"
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-label-lg font-semibold">{title}</h2>
@@ -64,7 +64,7 @@ function Section({ title, onSave, children }: { title: string; onSave: (fd: Form
 
       <Msg msg={msg} />
       {editing && (
-        <Button type="submit" disabled={pending} className="h-11 self-start rounded-[14px] bg-brand px-10 text-ink-strong">
+        <Button type="submit" disabled={pending} className="h-11 w-full rounded-[14px] bg-brand px-10 sm:w-auto sm:self-start text-ink-strong">
           {pending ? "جاري الحفظ..." : "حفظ التغييرات"}
         </Button>
       )}
@@ -146,10 +146,10 @@ export function PitchDetails({ court, amenities, sports, governorates }: Props) 
     })
 
   return (
-    <div className="mt-6 mb-12 ms-6 me-10 flex flex-col gap-6">
+    <div className="mx-4 mt-4 mb-8 flex flex-col gap-6 lg:mt-6 lg:mb-12 lg:ms-6 lg:me-10">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-label-lg font-semibold">{court.name}</h1>
-        <Link href="/owner/pitches" className="text-label-sm text-brand">رجوع للملاعب</Link>
+        <h1 className="min-w-0 break-words text-label-lg font-semibold">{court.name}</h1>
+        <Link href="/owner/pitches" className="shrink-0 text-label-sm text-brand">رجوع للملاعب</Link>
       </div>
 
       <Section title="البيانات الأساسية" onSave={saveBasic}>
@@ -256,7 +256,7 @@ function ImagesSection({ court }: { court: OwnerCourtDetails }) {
   const images = court.images
 
   return (
-    <section className="flex flex-col gap-6 rounded-[14px] border border-surface-4 bg-surface p-6">
+    <section className="flex flex-col gap-6 rounded-[14px] border border-surface-4 bg-surface p-4 sm:p-6">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-label-lg font-semibold">صور الملعب</h2>
         <Button type="button" variant="outline" className="h-10 rounded-[14px] px-6" onClick={() => setEditing(!editing)}>
