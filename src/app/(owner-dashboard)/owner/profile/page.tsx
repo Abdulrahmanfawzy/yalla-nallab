@@ -10,15 +10,30 @@ import { RevenueCard } from "@/features/owner-profile/components/revenue-chart"
 import { ownerBookings } from "@/features/owner-profile/mocks/booking"
 import { clubInfoDefaults, workingDays } from "@/features/owner-profile/mocks/clubs"
 import { ProfileHeaderCard } from "@/features/owner-profile/components/profile-header"
-import { pitchProfile } from "@/features/owner-profile/mocks/profile"
-
+import { getOwnerProfile } from "@/features/owner-profile/api/profile.api"
+import { mapOwnerProfile } from "@/features/owner-profile/mocks/profile"
 
 export const metadata: Metadata = { title: "الملف الشخصي | يلا نلعب" }
 
-export default function OwnerProfilePage() {
+export default async function OwnerProfilePage() {
+  const profileResponse = await getOwnerProfile()
+    const owner = profileResponse.data.owner
+
+const profile = mapOwnerProfile(profileResponse.data.owner)
+ const defaultClubInfo = {
+    ...clubInfoDefaults,
+    name: owner.name,
+    phone: owner.phone,
+    email: owner.email,
+    address: owner.address_line ?? "",
+  }
+
   return (
     <>
-    <ProfileHeaderCard  profile={pitchProfile} />
+
+    <div className="flex flex-col gap-6">
+         
+          <ProfileHeaderCard  profile={profile} />
       <StatsGrid stats={ownerProfileStats} />
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -28,7 +43,17 @@ export default function OwnerProfilePage() {
 
       <BookingsSection bookings={ownerBookings} />
 
-      <ClubInfoForm defaultValues={clubInfoDefaults} workingDays={workingDays} />
+      <ClubInfoForm 
+          defaultValues={defaultClubInfo}
+        workingDays={workingDays}
+        owner={{
+          username: owner.username,
+          bio: owner.bio,
+        }}
+       />
+
+    </div>
+   
     </>
   )
 }
