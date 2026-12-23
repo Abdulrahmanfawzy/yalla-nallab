@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useEffect, useState, useTransition } from "react"
 
 import { Button } from "@/components/ui/button"
-import { deleteImage, fetchCities, setPrimaryImage, updateCourt, updateSchedule, uploadImage } from "../actions"
+import { deleteImage, fetchCities, setPrimaryImage, updateVenueName,updateCourt, updateSchedule, uploadImage } from "../actions"
 import type { Amenity, City, Governorate, OwnerCourtDetails, Sport } from "../types"
 import { DAYS, SLOT_OPTIONS } from "./add-pitch/draft"
 import { Field, controlClass } from "./add-pitch/fields"
@@ -37,7 +37,7 @@ function Section({ title, onSave, onCancel, children }: { title: string; onSave:
 
   return (
     <form
-
+    
       noValidate
       onSubmit={(e) => {
         e.preventDefault()
@@ -149,22 +149,41 @@ export function PitchDetails({ court, amenities, sports, governorates }: Props) 
   const sameHours = openDays.every((h) => h.opens_at === first.opens_at && h.closes_at === first.closes_at)
 
   const saveBasic = async (fd: FormData): Promise<Result> => {
+    const venueName = String(fd.get("venue_name")).trim()
+
     const found: Errors = {}
     if (!String(fd.get("court_name")).trim()) found.court_name = "اكتب اسم الملعب."
+    if (!venueName) found.venue_name = "اكتب اسم المكان."
     if (!String(fd.get("address_line")).trim()) found.address_line = "اكتب العنوان بالتفصيل."
     if (!fd.get("city_id")) found.city_id = "اختر المدينة."
 
     setErrors(found)
     if (Object.keys(found).length > 0) return { ok: false, message: "راجع الحقول اللي فيها أخطاء." }
 
-    return updateCourt(court.id, {
-      court_name: fd.get("court_name"),
-      sport_format_id: Number(fd.get("sport_format_id")),
-      city_id: Number(fd.get("city_id")),
-      address_line: fd.get("address_line"),
-      description: fd.get("description"),
-      amenity_ids: fd.getAll("amenity_ids").map(Number),
-    })
+ 
+
+    if (venueName !== venue.name) {
+      const venueResult = await updateVenueName(court.id, venue.id, venueName)
+      if (!venueResult.ok) return { ok: false, message: `اسم المكان ما اتغيرش: ${venueResult.message}` }
+    }
+
+
+        const text = (key: string) => String(fd.get(key) ?? "").trim()
+        const body: Record<string, unknown> = {}
+    
+        if (text("court_name") !== court.name.trim()) body.court_name = text("court_name")
+        if (Number(text("sport_format_id")) !== court.sport_format.id) body.sport_format_id = Number(text("sport_format_id"))
+        if (Number(text("city_id")) !== venue.city_id) body.city_id = Number(text("city_id"))
+        if (text("address_line") !== venue.address.trim()) body.address_line = text("address_line")
+        if (text("description") !== (court.description ?? "").trim()) body.description = text("description")
+    
+        const amenityIds = fd.getAll("amenity_ids").map(Number)
+        if (amenityIds.length !== selected.size || amenityIds.some((id) => !selected.has(id))) {
+          body.amenity_ids = amenityIds
+        }
+    
+        if (Object.keys(body).length === 0) return { ok: true }
+        return updateCourt(court.id, body)
   }
 
   const saveSchedule = async (fd: FormData): Promise<Result> => {
@@ -247,7 +266,7 @@ export function PitchDetails({ court, amenities, sports, governorates }: Props) 
               ))}
             </select>
           </Field>
-          <TextField label="اسم المكان" defaultValue={venue.name} readOnly />
+          <TextField label="اسم المكان" name="venue_name" defaultValue={venue.name} required error={errors.venue_name} />
           <Field label="المحافظة">
             <select
               className={controlClass}
@@ -326,7 +345,7 @@ export function PitchDetails({ court, amenities, sports, governorates }: Props) 
 type PeakRule = OwnerCourtDetails["schedule"]["peak_pricing_rules"][number]
 
 function PeakRules({ rules, currency, errors, onRemove }: { rules: PeakRule[]; currency: string; errors: Errors; onRemove: () => void }) {
-  // key ثابت لكل صف، علشان الحذف ما يلخبطش قيم الـ inputs
+ 
   const [rows, setRows] = useState(() => rules.map((rule, key) => ({ key, rule })))
 
   const addRow = () =>
@@ -361,7 +380,7 @@ function PeakRules({ rules, currency, errors, onRemove }: { rules: PeakRule[]; c
             className="h-9 rounded-[14px] text-red-500 justify-self-start"
             onClick={() => {
               setRows((prev) => prev.filter((r) => r.key !== key))
-              onRemove() // الأخطاء مربوطة بترتيب الصفوف، فبنمسحها بعد الحذف
+              onRemove() 
             }}
           >
             حذف
@@ -399,7 +418,7 @@ function ImagesSection({ court }: { court: OwnerCourtDetails }) {
             <img src={img.url} alt={court.name} className="h-44 w-full rounded-[14px] object-cover" />
             {img.is_primary && <span className="text-label-sm text-brand">الصورة الرئيسية</span>}
             {editing && (
-              <div className="flex gap-2">
+              <div className="mt-auto flex gap-2">
                 {!img.is_primary && (
                   <Button type="button" variant="outline" disabled={pending} className="h-9 flex-1 rounded-[14px]"
                     onClick={() => run(() => setPrimaryImage(court.id, img.id), undefined, "تم تعيين الصورة الرئيسية")}>
@@ -417,22 +436,26 @@ function ImagesSection({ court }: { court: OwnerCourtDetails }) {
       </div>
 
       {editing && (
-        <label className="text-label-sm text-brand">
-          + إضافة صورة
+        <label className="cursor-pointer text-label-sm text-brand">
+          {pending ? "جاري التنفيذ..." : "+ إضافة صور"}
           <input
             type="file"
             accept="image/*"
+            multiple
             className="sr-only"
             disabled={pending}
             onChange={(e) => {
-              const file = e.target.files?.[0]
-              if (!file) return
+              
+              const files = Array.from(e.target.files ?? [])
+              e.target.value = ""
+              if (files.length === 0) return
+
               const fd = new FormData()
-              fd.append("images[0]", file) 
+              files.forEach((file, i) => fd.append(`images[${i}]`, file))
               fd.append("alt_text", court.name)
               fd.append("set_primary", images.length === 0 ? "1" : "0")
-              run(() => uploadImage(court.id, fd), undefined, "تم رفع الصورة")
-              e.target.value = ""
+
+              run(() => uploadImage(court.id, fd), undefined, "تم رفع الصور")
             }}
           />
         </label>
