@@ -39,12 +39,15 @@ export type TrendPeriod = "week" | "month" | "year"
 export type TrendPoint = {
   label: string
   value: number
+ 
 }
 
 export type TrendSeries = {
   total: string
   change: string
   points: TrendPoint[]
+  // total?: number
+  // change?: number
 }
 
 export type BreakdownItem = {
