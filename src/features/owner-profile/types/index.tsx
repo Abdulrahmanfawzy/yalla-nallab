@@ -37,8 +37,7 @@ export type PitchProfile = {
   name: string
   location: string
   joinedAt: string
-  verified: boolean
-  cover: StaticImageData
-  avatar: StaticImageData
+  cover: string | null
+  avatar: string | null
   stats: ProfileStat[]
 }
