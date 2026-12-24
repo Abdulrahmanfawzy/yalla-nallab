@@ -20,7 +20,7 @@ type Props = {
   pageSizeOptions: number[]
 }
 
-/** 1 2 3 ... 80  |  1 ... 39 40 41 ... 80  |  1 ... 78 79 80 */
+
 function getPageItems(page: number, totalPages: number): (number | "dots")[] {
   if (totalPages <= 5) return Array.from({ length: totalPages }, (_, i) => i + 1)
   if (page <= 3) return [1, 2, 3, "dots", totalPages]

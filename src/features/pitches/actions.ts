@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { cookies } from "next/headers"
+import { getAccessToken } from "@/lib/get-access-token" 
 import { apiFetch, BASE_URL } from "@/lib/api"
 import { listCities } from "./api"
 
@@ -62,7 +62,7 @@ export async function deleteImage(id: number, mediaId: number) {
 
 export async function uploadImage(id: number, formData: FormData) {
   return run(id, async () => {
-    const token = (await cookies()).get("owner_token")?.value
+    const token = await getAccessToken()
     const res = await fetch(`${BASE_URL}/api/owner/courts/${id}/images`, {
       method: "POST",
       cache: "no-store",
