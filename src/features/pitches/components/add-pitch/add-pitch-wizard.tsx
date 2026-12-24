@@ -37,7 +37,7 @@ function Stepper({ step }: { step: number }) {
               >
                 {done ? <Check className="size-4" /> : n}
               </span>
-              <span className="text-label-xs text-muted-foreground">{label}</span>
+              <span className="text-center text-[10px] text-muted-foreground sm:text-label-xs">{label}</span>
             </div>
             {i < STEPS.length - 1 && <span className={cn("mt-4 h-px flex-1", done ? "bg-brand" : "bg-surface-4")} />}
           </li>
@@ -109,17 +109,17 @@ export function AddPitchWizard({ filters, governorates }: { filters: CourtFilter
     daysLabel(draft.workingDays),
     draft.opensAt && draft.closesAt ? `${hourLabel(draft.opensAt)} إلى ${hourLabel(draft.closesAt)}` : null,
     `${draft.price || 0} ج / ساعة`,
-    draft.peakPrice ? `الذروة ${draft.peakPrice} ج` : null,
+    draft.peakHour && draft.peakPrice ? `الذروة ${hourLabel(draft.peakHour)}: ${draft.peakPrice} ج` : null,
   ].filter(Boolean).join(" · ")
 
   return (
     <div className="flex min-h-full flex-col">
-      <div className="px-12 py-8">
+      <div className="px-4 py-5 lg:px-12 lg:py-8">
         {step === 4 && <h1 className="mb-6 text-label-lg font-semibold">إضافة ملعب جديد</h1>}
         <Stepper step={step} />
       </div>
 
-      <div className="flex flex-1 flex-col gap-8 bg-surface px-12 py-10">
+      <div className="flex flex-1 flex-col gap-8 bg-surface px-4 py-6 lg:px-12 lg:py-10">
         {step === 1 && (
           <StepBasic
             draft={draft} patch={patch} filters={filters} governorates={governorates}
@@ -143,16 +143,16 @@ export function AddPitchWizard({ filters, governorates }: { filters: CourtFilter
           <Button
             type="button" variant="outline" disabled={step === 1 || submitting}
             onClick={() => { setError(null); setStep((s) => s - 1) }}
-            className={cn("h-12 rounded-[14px] px-10", step === 1 && "invisible")}
+            className={cn("h-12 rounded-[14px] px-6 sm:px-10", step === 1 && "invisible")}
           >
             السابق
           </Button>
           {step < 4 ? (
-            <Button type="button" onClick={next} className="h-12 rounded-[14px] bg-brand px-10 text-ink-strong hover:bg-brand/90">
+            <Button type="button" onClick={next} className="h-12 rounded-[14px] bg-brand px-6 sm:px-10 text-ink-strong hover:bg-brand/90">
               التالي
             </Button>
           ) : (
-            <Button type="button" disabled={submitting} onClick={submit} className="h-12 rounded-[14px] bg-brand px-10 text-ink-strong hover:bg-brand/90">
+            <Button type="button" disabled={submitting} onClick={submit} className="h-12 rounded-[14px] bg-brand px-6 sm:px-10 text-ink-strong hover:bg-brand/90">
               {submitting ? "جاري الإرسال..." : "إرسال للمراجعة"}
             </Button>
           )}

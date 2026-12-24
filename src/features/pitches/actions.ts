@@ -26,13 +26,14 @@ export async function fetchCities(governorateId: number) {
   }
 }
 
-// ---------- تعديل الملعب ----------
+// ---------- edit court ----------
 type Result = { ok: true; status?: string } | { ok: false; message: string }
 
 async function run(id: number, fn: () => Promise<{ status?: string } | void>): Promise<Result> {
   try {
     const data = await fn()
     revalidatePath(`/owner/pitches/${id}`)
+    revalidatePath("/owner/pitches")
     return { ok: true, status: data?.status }
   } catch (e) {
     return { ok: false, message: e instanceof Error ? e.message : "حدث خطأ غير متوقع" }
@@ -51,14 +52,14 @@ export async function updateSchedule(id: number, body: Record<string, unknown>) 
 }
 
 export async function setPrimaryImage(id: number, mediaId: number) {
-  return run(id, () => send(`/owner/courts/${id}/images/${mediaId}`, "PATCH"))
+  return run(id, () => send(`/owner/courts/${id}/images/${mediaId}/primary`, "PATCH"))
 }
 
 export async function deleteImage(id: number, mediaId: number) {
   return run(id, () => send(`/owner/courts/${id}/images/${mediaId}`, "DELETE"))
 }
 
-// الرفع multipart، فبنكلم fetch مباشرة (apiFetch بيحط Content-Type: json)
+
 export async function uploadImage(id: number, formData: FormData) {
   return run(id, async () => {
     const token = (await cookies()).get("owner_token")?.value
@@ -71,4 +72,7 @@ export async function uploadImage(id: number, formData: FormData) {
     const body = await res.json().catch(() => null)
     if (!res.ok || !body?.success) throw new Error(body?.message ?? "تعذر رفع الصورة")
   })
+}
+export async function updateVenueName(courtId: number, venueId: number, name: string) {
+  return run(courtId, () => send(`/owner/venues/${venueId}/profile`, "PATCH", { name }))
 }
