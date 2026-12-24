@@ -1,4 +1,4 @@
-import { cookies } from "next/headers"
+import { getAccessToken } from "@/lib/get-access-token"
 
 export const BASE_URL = process.env.BASE_URL ?? "https://yalla.nelaab.huma-volve.com"
 
@@ -11,14 +11,14 @@ export class ApiError extends Error {
 }
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const token = (await cookies()).get("owner_token")?.value
+  const token = await getAccessToken()
 
   const res = await fetch(`${BASE_URL}/api${path}`, {
     ...init,
     cache: "no-store",
     headers: {
       Accept: "application/json",
-      "Content-Type": "application/json",
+      "Content-Type": "application/json","Accept-Language": "ar",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...init.headers,
     },
