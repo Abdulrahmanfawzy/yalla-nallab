@@ -1,11 +1,11 @@
-import { cookies } from "next/headers"
+import { getAccessToken } from "@/lib/get-access-token"
 import { NextResponse } from "next/server"
 
 import { BASE_URL } from "@/lib/api"
 
-/** بروكسي لـ POST /owner/courts (multipart) عشان التوكن يفضل على السيرفر والصور تعدّي حد الـ server actions. */
+
 export async function POST(req: Request) {
-  const token = (await cookies()).get("owner_token")?.value
+  const token = await getAccessToken()
   if (!token) {
     return NextResponse.json({ success: false, message: "يجب تسجيل الدخول أولاً." }, { status: 401 })
   }
