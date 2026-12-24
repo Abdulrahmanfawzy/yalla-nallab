@@ -39,7 +39,7 @@ export function SportFilter({ sports }: { sports: CourtFilters["sports"] }) {
   }
 
   return (
-    <div ref={ref} className="relative flex items-center gap-3">
+    <div ref={ref} className="relative flex flex-wrap items-center gap-3">
       {chips.map((label) => (
         <button key={label} type="button" className={chipClass} onClick={() => setOpen((o) => !o)}>
           {label}

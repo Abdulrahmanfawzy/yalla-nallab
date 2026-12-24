@@ -25,7 +25,7 @@ export default async function OwnerPitchesPage({ searchParams }: PageProps) {
   const pageCourts = courts.slice((page - 1) * pageSize, page * pageSize)
 
   return (
-    <div className="mt-6 mb-12 ms-6 me-10 flex flex-col gap-6">
+    <div className="mx-4 mt-4 mb-8 flex flex-col gap-6 lg:mt-6 lg:mb-12 lg:ms-6 lg:me-10">
       <Suspense>
         <PitchesToolbar sports={sports} />
       </Suspense>

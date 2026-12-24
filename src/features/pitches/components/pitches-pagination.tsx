@@ -37,8 +37,8 @@ export function PitchesPagination({ total, page, pageSize, pageSizeOptions }: Pr
   const goTo = (p: number) => setParams({ page: p === 1 ? null : String(p) })
 
   return (
-    <div className="flex h-8 items-center justify-between">
-      <div className="flex items-center gap-2">
+    <div className="flex flex-col items-center gap-4 lg:flex-row lg:justify-between">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         <Button
           variant="outline"
           disabled={page <= 1}
@@ -81,7 +81,7 @@ export function PitchesPagination({ total, page, pageSize, pageSizeOptions }: Pr
         </Button>
       </div>
 
-      <div className="flex items-center gap-3 text-label-md text-ink-soft">
+      <div className="flex flex-wrap items-center justify-center gap-3 text-label-sm text-ink-soft lg:text-label-md">
         <span>عدد الملاعب في الصفحة:</span>
         <Select
           value={String(pageSize)}

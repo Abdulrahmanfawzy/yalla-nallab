@@ -71,7 +71,7 @@ export type OwnerCourtDetails = {
     currency: string
     peak_hour: string | null
     peak_hourly_rate: number | null
-    peak_pricing_rules: { day_of_week: number; starts_at: string; ends_at: string; hourly_rate: number }[]
+    peak_pricing_rules: { day_of_week: number; starts_at: string; ends_at: string; hourly_rate: number; priority?: number }[]
     auto_accept_bookings: boolean
   }
   status: string

@@ -13,6 +13,7 @@ export type Draft = {
   closesAt: string
   slotMinutes: string
   price: string
+  peakHour: string
   peakPrice: string
   autoAccept: boolean
 }
@@ -20,7 +21,7 @@ export type Draft = {
 export const emptyDraft: Draft = {
   name: "", sportId: "", formatId: "", governorateId: "", cityId: "", address: "", description: "",
   amenityIds: [], images: [], workingDays: [], opensAt: "", closesAt: "", slotMinutes: "60",
-  price: "", peakPrice: "", autoAccept: true,
+  price: "", peakHour: "", peakPrice: "", autoAccept: true,
 }
 
 
@@ -78,6 +79,10 @@ export function validateStep(step: number, d: Draft): string | null {
     if (!d.opensAt || !d.closesAt) return "حدد ساعة الفتح وساعة الإغلاق."
     if (d.closesAt <= d.opensAt) return "ساعة الإغلاق لازم تكون بعد ساعة الفتح."
     if (!(Number(d.price) > 0)) return "اكتب سعر الساعة."
+    if (!d.peakHour) return "اختر ساعة الذروة."
+    if (!(Number(d.peakPrice) > 0)) return "اكتب سعر ساعة الذروة."
+    if (Number(d.peakPrice) <= Number(d.price)) return "سعر ساعة الذروة لازم يكون أكبر من سعر الساعة."
+    if (d.peakHour < d.opensAt || d.peakHour >= d.closesAt) return "ساعة الذروة لازم تكون خلال مواعيد العمل."
   }
   return null
 }
@@ -95,6 +100,8 @@ export function buildFormData(d: Draft) {
   f.set("closes_at", d.closesAt)
   f.set("slot_duration_minutes", d.slotMinutes)
   f.set("base_hourly_rate", d.price)
+  f.set("peak_hour", d.peakHour)
+  f.set("peak_hourly_rate", d.peakPrice)
   f.set("auto_accept_bookings", d.autoAccept ? "1" : "0")
   d.images.forEach((img, i) => f.append(`images[${i}]`, img))
 

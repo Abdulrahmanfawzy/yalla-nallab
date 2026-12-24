@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button"
 
 function ReviewCard({ label, value, onEdit }: { label: string; value: string; onEdit: () => void }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-[14px] border border-surface-4 bg-surface-3 px-6 py-5">
-      <div className="flex flex-col gap-2">
+    <div className="flex items-center justify-between gap-4 rounded-[14px] border border-surface-4 bg-surface-3 px-4 py-4 sm:px-6 sm:py-5">
+      <div className="flex min-w-0 flex-col gap-2 break-words">
         <span className="text-label-xs text-muted-foreground">{label}</span>
         <span className="text-label-md">{value}</span>
       </div>
