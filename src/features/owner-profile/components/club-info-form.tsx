@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 
@@ -10,10 +10,15 @@ import { Label } from "@/components/ui/label"
 import { clubInfoSchema, type ClubInfoValues } from "../schemas/club-info-schema"
 import type { WorkingDay } from "../types"
 import { WorkingHours } from "./working-hours"
+import { updateOwnerProfileAction } from "../actions/profile.actions"
 
 type ClubInfoFormProps = {
   defaultValues: ClubInfoValues
   workingDays: WorkingDay[]
+owner: {
+    username: string
+    bio: string | null
+  }
 }
 
 function Field({
@@ -38,22 +43,44 @@ function Field({
   )
 }
 
-export function ClubInfoForm({ defaultValues, workingDays }: ClubInfoFormProps) {
+export function ClubInfoForm({owner, defaultValues, workingDays }: ClubInfoFormProps) {
+  const [serverError, setServerError] = useState("")
+  const [successMessage, setSuccessMessage] = useState("")
+ 
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isValid, isDirty },
+    formState: { errors, isValid, isDirty,isSubmitting },
   } = useForm<ClubInfoValues>({
     mode: "onChange",
     resolver: zodResolver(clubInfoSchema),
     defaultValues,
   })
 
-  function onSubmit(values: ClubInfoValues) {
-    reset(values)
-  }
+    async function onSubmit(values: ClubInfoValues) {
+    setServerError("")
+    setSuccessMessage("")
 
+    try {
+      await updateOwnerProfileAction({
+        name: values.name,
+        username: owner.username,
+        bio: owner.bio,
+        address_line: values.address,
+        area_id: 28,
+      })
+
+      reset(values)
+      setSuccessMessage("تم تحديث البيانات بنجاح")
+    } catch (error) {
+      setServerError(
+        error instanceof Error
+          ? error.message
+          : "حدث خطأ أثناء تحديث البيانات"
+      )
+    }
+  }
   return (
     <section className="rounded-[14px] border border-line-strong bg-card px-6 py-8">
       <form
@@ -121,15 +148,21 @@ export function ClubInfoForm({ defaultValues, workingDays }: ClubInfoFormProps) 
         </div>
 
         <WorkingHours days={workingDays} />
+            {serverError && (
+  <p className="text-sm text-destructive">{serverError}</p>
+)}
 
+{successMessage && (
+  <p className="text-sm text-success">{successMessage}</p>
+)}
         <div className="flex justify-end">
-          <button
-            type="submit"
-            disabled={!isValid || !isDirty}
-            className="h-12 w-41.25 rounded-[14px] bg-primary text-base font-semibold text-ink transition-colors hover:bg-brand-hover disabled:pointer-events-none disabled:bg-surface-3 disabled:text-ink-faint"
-          >
-            حفظ التعديلات
-          </button>
+         <button
+  type="submit"
+  disabled={!isValid || !isDirty || isSubmitting}
+  className="h-12 w-41.25 rounded-[14px] bg-primary text-base font-semibold text-ink transition-colors hover:bg-brand-hover disabled:pointer-events-none disabled:bg-surface-3 disabled:text-ink-faint"
+>
+  {isSubmitting ? "جاري الحفظ..." : "حفظ التعديلات"}
+</button>
         </div>
       </form>
     </section>
