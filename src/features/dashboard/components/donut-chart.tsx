@@ -13,6 +13,7 @@ type DonutChartProps = {
   innerRadius?: string
   sliceOrder?: string[]
   className?: string
+  valueClassName?: string
 }
 
 export function DonutChart({

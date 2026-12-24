@@ -10,6 +10,15 @@ const nextConfig = {
       },
     },
   },
+    images: {
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "yalla.nelaab.huma-volve.com",
+        pathname: "/storage/**",
+      },
+    ],
+  },
 }
 
 export default nextConfig
